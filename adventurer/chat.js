@@ -54,6 +54,13 @@
     return;
   }
 
+  // O endpoint está configurado: liberar a interface para o membro informar
+  // o código compartilhado e enviar sua pergunta.
+  codeInput.disabled = false;
+  messageInput.disabled = false;
+  sendButton.disabled = false;
+  setStatus("Chat disponível. Informe o código de acesso da guilda para começar.", "pending");
+
   form.addEventListener("submit", async event => {
     event.preventDefault();
     const message = messageInput.value.trim();
