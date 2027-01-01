@@ -9,6 +9,8 @@
   <link rel="icon" href="assets/nexum-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/main.js" defer></script>
+  <script src="adventurer/chat-config.js" defer></script>
+  <script src="adventurer/chat.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -28,7 +30,7 @@
       <a href="#guerra">GVG &amp; ranking</a>
       <a href="#aliancas">Alianças</a>
       <a href="#cronicas">Crônicas</a>
-      <a href="adventurer/index.html">Aventureiro</a>
+      <a href="#nexum-assistant">Aventureiro</a>
       <a class="nav-cta" href="#comunidade">Junte-se</a>
     </nav>
   </header>
@@ -45,12 +47,40 @@
         <div class="hero-actions">
           <a class="button button-primary" href="#historia">Conheça a NEXUM <span aria-hidden="true">↗</span></a>
           <a class="button button-quiet" href="#guerra">Ver nosso legado <span aria-hidden="true">↓</span></a>
-          <a class="button button-outline" href="adventurer/index.html">Acesse o Aventureiro <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#nexum-assistant">Converse com o Aventureiro <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-meta"><span class="pulse-dot"></span> <span>EM JOGO · <b>AQW</b></span><i></i><span>EST. <b>20XX</b></span></div>
       </div>
       <div class="hero-side-label" aria-hidden="true">NEXUM / GUILD CHRONICLES / 001</div>
       <a class="scroll-cue" href="#historia"><span></span> DESÇA PARA EXPLORAR</a>
+    </section>
+
+
+    <section class="home-assistant section-wrap" id="nexum-assistant" aria-labelledby="nexum-assistant-title">
+      <div class="section-index">01 <span>/</span> INTELIGÊNCIA NEXUM</div>
+      <div class="home-assistant-heading">
+        <div><p class="eyebrow">NEXUM ADVENTURER · AQW</p><h2 id="nexum-assistant-title">Sua próxima resposta<br>começa <em>aqui.</em></h2></div>
+        <p>Consulte farms, classes, Ultra Bosses, quests, equipamentos e progressão. O Aventureiro combina a base de conhecimento NEXUM com pesquisa de fontes quando necessário.</p>
+      </div>
+      <div class="home-assistant-panel">
+        <div class="home-assistant-top">
+          <span class="home-assistant-orb" aria-hidden="true">N</span>
+          <div><strong>AVENTUREIRO · NEXUM ADVENTURER</strong><small>ONE LEGION • ONE VOID</small></div>
+          <span class="home-assistant-live"><i></i> ASSISTENTE ONLINE</span>
+        </div>
+        <div id="adventurer-messages" class="home-chat-messages" aria-live="polite">
+          <article class="home-chat-message assistant"><span class="chat-role">AVENTUREIRO</span><div class="chat-content"><p>Saudações, aventureiro! Pergunte sobre qualquer objetivo no AQW. Posso organizar requisitos, etapas de farm, estratégias e fontes para você.</p></div></article>
+        </div>
+        <p id="adventurer-chat-status" class="home-chat-status" data-kind="pending" role="status">Informe o código da comunidade para começar.</p>
+        <form id="adventurer-chat-form" class="home-chat-form">
+          <label for="adventurer-access-code">CÓDIGO DE ACESSO DA COMUNIDADE</label>
+          <input id="adventurer-access-code" type="password" autocomplete="off" placeholder="Digite o código compartilhado pela administração" disabled>
+          <label for="adventurer-message">O QUE VOCÊ QUER DESCOBRIR?</label>
+          <textarea id="adventurer-message" rows="3" maxlength="2000" placeholder="Ex.: Monte um guia completo para farmar a Legion Revenant, com todos os pré-requisitos e etapas." disabled></textarea>
+          <div class="home-chat-actions"><span>Não informe senhas ou dados da sua conta AQW.</span><button class="button button-primary" id="adventurer-send" type="submit" disabled>Enviar pergunta <span>↗</span></button></div>
+        </form>
+      </div>
+      <p class="home-assistant-note">O Aventureiro pode consultar fontes comunitárias e oficiais. Requisitos, drops e disponibilidade devem ser confirmados em referências atuais.</p>
     </section>
 
     <section class="intro section-wrap" id="historia">
