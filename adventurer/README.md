@@ -4,17 +4,19 @@
 
 ## Estrutura
 
-- `index.html`: painel principal e navegação dos 15 módulos.
+- `index.html`: painel principal, navegação dos 15 módulos e seção da base factual.
 - `styles.css`: identidade visual escura em preto e violeta, responsiva.
-- `app.js`: catálogo dos módulos, busca, filtros e visualização detalhada.
+- `app.js`: catálogo dos módulos, busca, filtros, detalhes e carregamento da base.
+- `data/sources.json`: registro das fontes e sua finalidade.
+- `data/verified-facts.json`: afirmações documentadas, módulos relacionados, status e ressalvas.
 
 ## Executar
 
-Abra `index.html` nesta pasta em um navegador ou sirva o repositório com um servidor estático. Não há dependências de build.
+Sirva a pasta por um servidor estático (GitHub Pages, VS Code Live Server ou equivalente). A base factual é carregada com `fetch()`, portanto abrir o HTML diretamente por `file://` pode bloquear a leitura dos JSON.
 
 ## Estado do conteúdo
 
-Os 15 módulos estão organizados e navegáveis. As informações específicas e mutáveis de AdventureQuest Worlds ainda precisam passar por validação antes de serem apresentadas como definitivas.
+Os 15 módulos estão organizados e navegáveis. A base inicial contém registros gerais sustentados por fontes oficiais e uma referência comunitária identificada como tal. Isso **não** significa que rotas completas, farms, builds ou mecânicas de todos os bosses estejam auditados.
 
 Frentes de auditoria:
 1. Rotas e progressão.
@@ -23,7 +25,7 @@ Frentes de auditoria:
 4. Banco de dados e rastreabilidade das fontes.
 5. Documentação, revisão e atualização.
 
-Cada conteúdo validado deverá registrar fonte e data de conferência. Não publicar taxas, requisitos, recompensas ou estratégias como confirmados sem verificação atual.
+Cada registro deve conter fonte, data de revisão, status e ressalvas. Não publicar taxas, requisitos, recompensas ou estratégias como confirmados sem verificação atual. Dê preferência a fontes oficiais; use wiki/comunidade como apoio e marque a procedência.
 
 ## Identidade
 
