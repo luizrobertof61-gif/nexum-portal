@@ -54,7 +54,7 @@ function extractSources(payload) {
     for (const part of item.content || []) {
       for (const annotation of part.annotations || []) {
         const citation = annotation.url_citation || annotation;
-        if (citation.url && /^https?:\\/\\//i.test(citation.url)) {
+        if (citation.url && /^https?:\/\//i.test(citation.url)) {
           found.set(citation.url, { title: citation.title || citation.url, url: citation.url });
         }
       }
