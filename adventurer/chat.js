@@ -89,7 +89,7 @@
 
   function addMessage(role, text, sources = []) {
     const article = document.createElement("article");
-    article.className = "home-chat-message " + (role === "user" ? "user" : "assistant");
+    article.className = "chat-message home-chat-message " + (role === "user" ? "user" : "assistant");
     const label = document.createElement("span");
     label.className = "chat-role";
     label.textContent = role === "user" ? "VOCÊ" : "AVENTUREIRO";
