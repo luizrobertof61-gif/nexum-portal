@@ -9,12 +9,14 @@
 <link rel="icon" href="../assets/nexum-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
+<script src="chat-config.js" defer></script>
+<script src="chat.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
 <header class="topbar">
   <a class="brand" href="../index.html"><img src="../assets/nexum-mark.svg" alt="" width="38" height="38"><span>NEXUM <small>ADVENTURER</small></span></a>
-  <nav aria-label="Navegação principal"><a href="#dashboard">Painel</a><a href="#modules">Módulos</a><a href="#knowledge">Base validada</a><a href="#method">Como usar</a></nav>
+  <nav aria-label="Navegação principal"><a href="#dashboard">Painel</a><a href="#modules">Módulos</a><a href="#knowledge">Base validada</a><a href="#assistant">Assistente</a><a href="#method">Como usar</a></nav>
   <a class="back" href="../index.html">← Portal NEXUM</a>
 </header>
 <main id="main">
@@ -60,6 +62,22 @@
     <div class="module-grid" id="module-grid" aria-live="polite"></div>
     <div class="empty" id="empty" hidden>Nenhum módulo encontrado. Tente outro termo.</div>
   </div>
+</section>
+<section class="assistant-section" id="assistant">
+  <div class="section-head"><div><p class="eyebrow">INTELIGÊNCIA NEXUM</p><h2>Converse com o <em>Aventureiro.</em></h2><p class="sub">Assistente preparado para consultar a base NEXUM e, quando ativado, pesquisar fontes externas.</p></div><span class="assistant-mark">N</span></div>
+  <div class="assistant-panel">
+    <div class="assistant-intro"><span class="assistant-live"></span><div><strong>AVENTUREIRO · NEXUM ADVENTURER</strong><small>ONE LEGION • ONE VOID</small></div></div>
+    <div id="adventurer-messages" class="chat-messages" aria-live="polite"><article class="chat-message assistant"><span class="chat-role">AVENTUREIRO</span><p>Saudações, aventureiro. Estou preparado para ajudar com progressão, classes, Ultra Bosses, farms e os 15 módulos da NEXUM. O serviço de IA será ativado após a configuração segura do servidor.</p></article></div>
+    <p id="adventurer-chat-status" class="chat-status" data-kind="pending" role="status">Chat preparado. A ativação depende da publicação segura do serviço de IA.</p>
+    <form id="adventurer-chat-form" class="chat-form">
+      <label class="chat-code-label" for="adventurer-access-code">CÓDIGO DE ACESSO DA GUILD</label>
+      <input id="adventurer-access-code" type="password" autocomplete="off" placeholder="Código fornecido pela administração" disabled>
+      <label class="chat-code-label" for="adventurer-message">SUA PERGUNTA</label>
+      <textarea id="adventurer-message" rows="3" maxlength="2000" placeholder="Ex.: Monte uma rota para conseguir uma classe de farm..." disabled></textarea>
+      <button class="btn primary" id="adventurer-send" type="submit" disabled>Enviar pergunta <span>↗</span></button>
+    </form>
+  </div>
+  <p class="assistant-disclaimer">O assistente não solicita senhas ou códigos de autenticação do jogo. Respostas sobre eventos, drops, requisitos e balanceamento devem apresentar fontes e data de verificação.</p>
 </section>
 <section class="knowledge" id="knowledge"><div class="section-head"><div><p class="eyebrow">BASE DE CONHECIMENTO</p><h2>Fatos com <em>rastreabilidade.</em></h2><p class="sub">Registros iniciais apoiados em fontes públicas, com limites e ressalvas visíveis.</p></div><span class="module-count" id="knowledge-count">Carregando...</span></div><div class="knowledge-grid" id="knowledge-grid" aria-live="polite"></div><p class="knowledge-note" id="knowledge-note">Carregando registros e referências...</p></section>
 <section class="method" id="method">
