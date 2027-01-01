@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "lastReviewed": "2027-01-01",
+  "disclaimer": "Fatos gerais documentados em fontes públicas. Requisitos, números, disponibilidade, drops e balanceamento devem ser rechecados antes de orientar uma rota específica.",
+  "facts": [
+    {
+      "id": "AQW-GEN-001",
+      "moduleIds": [
+        1,
+        6,
+        9
+      ],
+      "title": "O conteúdo do AQW é atualizado com frequência",
+      "claim": "A página oficial descreve lançamentos recorrentes com novas áreas, monstros, armas, quests e eventos; portanto, rotas e calendários precisam ter data de revisão.",
+      "status": "VERIFICADO — CONTEXTO GERAL",
+      "sourceIds": [
+        "official-about"
+      ],
+      "caveat": "A página oficial descreve a cadência geral; não confirma a data de um evento específico nem a disponibilidade atual de uma quest."
+    },
+    {
+      "id": "AQW-GEN-002",
+      "moduleIds": [
+        2,
+        7
+      ],
+      "title": "Classes e combate em tempo real",
+      "claim": "A apresentação oficial descreve classes intercambiáveis e combate em tempo real, incluindo batalhas cooperativas e PvP.",
+      "status": "VERIFICADO — CONTEXTO GERAL",
+      "sourceIds": [
+        "official-about"
+      ],
+      "caveat": "Não constitui recomendação de classe, build ou composição para um boss específico."
+    },
+    {
+      "id": "AQW-BOOST-001",
+      "moduleIds": [
+        1,
+        5,
+        10
+      ],
+      "title": "Há três categorias gerais de boosts",
+      "claim": "O guia oficial separa boosts em server-wide, consumíveis e de itens. Boosts de experiência, ouro, reputação e class points podem aparecer em mais de uma categoria.",
+      "status": "VERIFICADO — REGRA GERAL",
+      "sourceIds": [
+        "official-boosts"
+      ],
+      "caveat": "A disponibilidade, duração e valor de um boost específico devem ser conferidos no jogo e na página oficial correspondente."
+    },
+    {
+      "id": "AQW-BOOST-002",
+      "moduleIds": [
+        2,
+        7,
+        10
+      ],
+      "title": "Boosts de dano têm regras próprias",
+      "claim": "Segundo o guia oficial, boosts de dano são encontrados em equipamentos, podem se aplicar a tipos específicos de monstros e os tipos aplicáveis são multiplicados entre si.",
+      "status": "VERIFICADO — REGRA GERAL",
+      "sourceIds": [
+        "official-boosts"
+      ],
+      "caveat": "Não extrapolar a regra para DoT/HoT ou para qualquer interação não descrita na fonte."
+    },
+    {
+      "id": "AQW-CLASS-001",
+      "moduleIds": [
+        1,
+        2
+      ],
+      "title": "Class Halls foram apresentados como orientação por estágio",
+      "claim": "Em notas oficiais de agosto de 2022, a equipe apresentou halls separados para classes iniciais, intermediárias e avançadas, como orientação de descoberta e progressão.",
+      "status": "VERIFICADO — REGISTRO HISTÓRICO",
+      "sourceIds": [
+        "official-class-halls"
+      ],
+      "caveat": "É uma referência histórica de 2022, não uma tier list atual nem garantia de força relativa das classes hoje."
+    },
+    {
+      "id": "AQW-QUEST-001",
+      "moduleIds": [
+        1,
+        5,
+        6,
+        13
+      ],
+      "title": "Quests podem ter pré-requisitos e limites de repetição",
+      "claim": "A FAQ comunitária documenta bloqueios por quests anteriores, progresso de história, nível, reputação, associação ou item exigido; também descreve quests diárias e mensais.",
+      "status": "REFERÊNCIA COMUNITÁRIA — CONFIRMAR",
+      "sourceIds": [
+        "community-faq"
+      ],
+      "caveat": "Usar como pista de investigação. A condição exata deve ser lida na quest/NPC dentro do jogo e confirmada em fonte atual."
+    }
+  ]
+}
