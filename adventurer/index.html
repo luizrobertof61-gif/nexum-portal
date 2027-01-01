@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09070f">
+<meta name="description" content="NEXUM ADVENTURER — central de conhecimento, planejamento e evolução para AdventureQuest Worlds.">
+<title>NEXUM ADVENTURER — O Arquivo do Aventureiro</title>
+<link rel="icon" href="../assets/nexum-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img src="../assets/nexum-mark.svg" alt="" width="38" height="38"><span>NEXUM <small>ADVENTURER</small></span></a>
+  <nav aria-label="Navegação principal"><a href="#dashboard">Painel</a><a href="#modules">Módulos</a><a href="#method">Como usar</a></nav>
+  <a class="back" href="../index.html">← Portal NEXUM</a>
+</header>
+<main id="main">
+<section class="hero" id="dashboard">
+  <div class="hero-mark" aria-hidden="true">N</div>
+  <div class="hero-copy">
+    <p class="eyebrow">NEXUM INTELLIGENCE ARCHIVE <span>•</span> AQW</p>
+    <h1>O caminho do<br><em>Aventureiro.</em></h1>
+    <p>Conhecimento organizado para evoluir com estratégia. Consulte sistemas, planeje sua progressão e transforme informação em preparação.</p>
+    <div class="hero-actions"><a class="btn primary" href="#modules">Explorar os 15 módulos <span>↘</span></a><span class="profile"><i></i> PERFIL ATIVO: AVENTUREIRO</span></div>
+  </div>
+  <div class="hero-seal"><span>ONE LEGION</span><b>✦</b><span>ONE VOID</span></div>
+</section>
+<section class="overview" aria-label="Resumo do arquivo">
+  <div><strong>15</strong><span>MÓDULOS DO ARQUIVO</span></div>
+  <div><strong>05</strong><span>FRENTES DE AUDITORIA</span></div>
+  <div><strong>01</strong><span>PERFIL · AVENTUREIRO</span></div>
+  <div><strong>∞</strong><span>JORNADAS POSSÍVEIS</span></div>
+</section>
+<section class="workspace" id="modules">
+  <aside class="sidebar">
+    <p class="side-label">ARQUIVO NEXUM</p>
+    <a class="side-link active" href="#modules">⌂ <span>Visão geral</span></a>
+    <a class="side-link" href="#module-grid">▦ <span>Todos os módulos</span></a>
+    <div class="side-divider"></div>
+    <p class="side-label">ESTADO DA AUDITORIA</p>
+    <div class="audit-mini"><span class="dot pending"></span><div><b>Rotas e progressão</b><small>Validação pendente</small></div></div>
+    <div class="audit-mini"><span class="dot pending"></span><div><b>Farms e requisitos</b><small>Validação pendente</small></div></div>
+    <div class="audit-mini"><span class="dot pending"></span><div><b>Builds e combate</b><small>Validação pendente</small></div></div>
+    <div class="audit-mini"><span class="dot pending"></span><div><b>Base de dados</b><small>Consolidação pendente</small></div></div>
+    <div class="audit-mini"><span class="dot pending"></span><div><b>Documentação</b><small>Revisão pendente</small></div></div>
+    <div class="side-note">Informações mutáveis do AQW devem ser verificadas antes de serem tratadas como definitivas.</div>
+  </aside>
+  <div class="content">
+    <div class="section-head">
+      <div><p class="eyebrow">CENTRAL DE CONHECIMENTO</p><h2>Seu arquivo de <em>aventura.</em></h2><p class="sub">Selecione um módulo para consultar seu escopo, materiais e pontos de validação.</p></div>
+      <div class="module-count"><b id="visible-count">15</b><span> MÓDULOS</span></div>
+    </div>
+    <div class="toolbar">
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar módulo, classe, farm, boss..." autocomplete="off"><kbd>/</kbd></label>
+      <div class="filters" role="group" aria-label="Filtrar módulos"><button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="progress">Progressão</button><button class="filter" data-filter="combat">Combate</button><button class="filter" data-filter="systems">Sistemas</button></div>
+    </div>
+    <div class="module-grid" id="module-grid" aria-live="polite"></div>
+    <div class="empty" id="empty" hidden>Nenhum módulo encontrado. Tente outro termo.</div>
+  </div>
+</section>
+<section class="method" id="method">
+  <div><p class="eyebrow">PROTOCOLO DE CONFIANÇA</p><h2>Informação útil.<br><em>Sem achismo.</em></h2></div>
+  <div class="method-copy"><p>O arquivo separa orientação, informação confirmada e conteúdo que ainda precisa de auditoria. Requisitos, taxas, recompensas, disponibilidade de itens e balanceamento podem mudar com atualizações do jogo.</p><div class="legend"><span><i class="verified"></i> Verificado</span><span><i class="pending"></i> A validar</span><span><i class="draft"></i> Em estruturação</span></div></div>
+</section>
+<footer><a class="brand" href="../index.html"><img src="../assets/nexum-mark.svg" alt="" width="30" height="30"><span>NEXUM <small>ADVENTURER</small></span></a><p>ONE LEGION • ONE VOID<br>JUNTOS SOMOS MAIS FORTES</p><span>ARQUIVO DE APOIO DA COMUNIDADE · AQW</span></footer>
+</main>
+<dialog id="module-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><span id="dialog-kicker">MÓDULO</span><button class="close" id="close-dialog" aria-label="Fechar">×</button></div>
+  <h2 id="dialog-title"></h2><p id="dialog-summary" class="dialog-summary"></p>
+  <div class="dialog-status" id="dialog-status"></div>
+  <div class="dialog-body" id="dialog-body"></div>
+  <div class="dialog-foot"><span>NEXUM ADVENTURER</span><button class="btn primary" id="dialog-done">Concluir leitura ✓</button></div>
+</dialog>
+</body></html>
