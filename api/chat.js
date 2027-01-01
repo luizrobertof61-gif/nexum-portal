@@ -66,7 +66,12 @@ function extractSources(payload) {
 export default async function handler(req, res) {
   if (req.method !== "POST") return send(res, 405, { error: "Método não permitido." });
   if (!process.env.NEXUM_ACCESS_CODE) return send(res, 503, { error: "Acesso ainda não configurado no servidor." });
-  if (!process.env.VERCEL_OIDC_TOKEN && !process.env.AI_GATEWAY_API_KEY) {
+
+  // Vercel sends the short-lived OIDC credential in this function invocation header.
+  // It is not guaranteed to exist as process.env.VERCEL_OIDC_TOKEN at runtime.
+  const oidcToken = req.headers["x-vercel-oidc-token"];
+  const gatewayToken = process.env.AI_GATEWAY_API_KEY || oidcToken;
+  if (!gatewayToken) {
     return send(res, 503, { error: "Autenticação do serviço de IA ainda não está disponível neste deployment." });
   }
 
@@ -93,12 +98,11 @@ export default async function handler(req, res) {
       "\n\nREGISTRO DE FONTES:\n" + JSON.stringify(knowledge.sources).slice(0, 9000) +
       "\n\nTrate status e ressalvas como parte essencial dos dados. Não eleve referência comunitária a fato oficial. Ao pesquisar na web, cite links e retorne as fontes.";
 
-    const token = process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN;
     const model = process.env.AI_GATEWAY_MODEL || "openai/gpt-5-mini";
     const response = await fetch("https://ai-gateway.vercel.sh/v1/responses", {
       method: "POST",
       headers: {
-        Authorization: "Bearer " + token,
+        Authorization: "Bearer " + gatewayToken,
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
