@@ -78,7 +78,7 @@
           "content-type": "application/json",
           "x-nexum-access-code": code
         },
-        body: JSON.stringify({ message, history: history.slice(-8) })
+        body: JSON.stringify({ message, history: history.slice(0, -1).slice(-8) })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Não foi possível consultar o Aventureiro.");
