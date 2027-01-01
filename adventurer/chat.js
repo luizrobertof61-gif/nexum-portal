@@ -13,10 +13,10 @@
 
   function inlineMarkup(value) {
     let text = String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
-    text = text.replace(/**([^*]+)**/g, "<strong>$1</strong>");
-    text = text.replace(/*([^*]+)*/g, "<em>$1</em>");
-    text = text.replace(/[([^]]+)]((https?:\/\/[^\s)]+))/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    text = text.replace(/\u0060([^\u0060]+)\u0060/g, "<code>$1</code>");
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+    text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
     return text;
   }
 
@@ -45,7 +45,7 @@
     };
 
     for (const line of lines) {
-      if (line.trim().startsWith("```")) {
+      if (line.trim().startsWith("\u0060\u0060\u0060")) {
         flushParagraph(); closeList();
         if (code) flushCode();
         code = !code;
@@ -59,27 +59,27 @@
       const quote = line.match(/^\s*>\s?(.*)$/);
       if (!line.trim() || /^\s*[-*_]{3,}\s*$/.test(line)) {
         flushParagraph(); closeList();
-        if (line.trim()) { const hr=document.createElement("hr"); target.append(hr); }
+        if (line.trim()) { const hr = document.createElement("hr"); target.append(hr); }
         continue;
       }
       if (heading) {
         flushParagraph(); closeList();
-        const el=document.createElement(heading[1].length===1?"h2":heading[1].length===2?"h3":"h4");
-        el.innerHTML=inlineMarkup(heading[2]); target.append(el); continue;
+        const el = document.createElement(heading[1].length === 1 ? "h2" : heading[1].length === 2 ? "h3" : "h4");
+        el.innerHTML = inlineMarkup(heading[2]); target.append(el); continue;
       }
       if (bullet || numbered) {
         flushParagraph();
-        const type=bullet?"ul":"ol";
-        if (!list || list.tagName.toLowerCase()!==type) {
-          closeList(); list=document.createElement(type); target.append(list);
+        const type = bullet ? "ul" : "ol";
+        if (!list || list.tagName.toLowerCase() !== type) {
+          closeList(); list = document.createElement(type); target.append(list);
         }
-        const li=document.createElement("li");
-        li.innerHTML=inlineMarkup((bullet||numbered)[1]); list.append(li); continue;
+        const li = document.createElement("li");
+        li.innerHTML = inlineMarkup((bullet || numbered)[1]); list.append(li); continue;
       }
       if (quote) {
         flushParagraph(); closeList();
-        const el=document.createElement("blockquote");
-        el.innerHTML=inlineMarkup(quote[1]); target.append(el); continue;
+        const el = document.createElement("blockquote");
+        el.innerHTML = inlineMarkup(quote[1]); target.append(el); continue;
       }
       closeList(); paragraph.push(line.trim());
     }
