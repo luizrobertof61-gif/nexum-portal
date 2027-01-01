@@ -11,15 +11,93 @@
   const status = document.querySelector("#adventurer-chat-status");
   const history = [];
 
+  function inlineMarkup(value) {
+    let text = String(value || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
+    text = text.replace(/**([^*]+)**/g, "<strong>$1</strong>");
+    text = text.replace(/*([^*]+)*/g, "<em>$1</em>");
+    text = text.replace(/[([^]]+)]((https?:\/\/[^\s)]+))/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    return text;
+  }
+
+  function renderMarkdown(target, markdown) {
+    const lines = String(markdown || "").replace(/\r/g, "").split("\n");
+    let paragraph = [];
+    let list = null;
+    let code = false;
+    let codeLines = [];
+
+    const flushParagraph = () => {
+      if (!paragraph.length) return;
+      const p = document.createElement("p");
+      p.innerHTML = inlineMarkup(paragraph.join(" "));
+      target.append(p);
+      paragraph = [];
+    };
+    const closeList = () => { list = null; };
+    const flushCode = () => {
+      const pre = document.createElement("pre");
+      const codeEl = document.createElement("code");
+      codeEl.textContent = codeLines.join("\n");
+      pre.append(codeEl);
+      target.append(pre);
+      codeLines = [];
+    };
+
+    for (const line of lines) {
+      if (line.trim().startsWith("```")) {
+        flushParagraph(); closeList();
+        if (code) flushCode();
+        code = !code;
+        continue;
+      }
+      if (code) { codeLines.push(line); continue; }
+
+      const heading = line.match(/^\s{0,3}(#{1,3})\s+(.+)$/);
+      const bullet = line.match(/^\s*[-*+]\s+(.+)$/);
+      const numbered = line.match(/^\s*\d+[.)]\s+(.+)$/);
+      const quote = line.match(/^\s*>\s?(.*)$/);
+      if (!line.trim() || /^\s*[-*_]{3,}\s*$/.test(line)) {
+        flushParagraph(); closeList();
+        if (line.trim()) { const hr=document.createElement("hr"); target.append(hr); }
+        continue;
+      }
+      if (heading) {
+        flushParagraph(); closeList();
+        const el=document.createElement(heading[1].length===1?"h2":heading[1].length===2?"h3":"h4");
+        el.innerHTML=inlineMarkup(heading[2]); target.append(el); continue;
+      }
+      if (bullet || numbered) {
+        flushParagraph();
+        const type=bullet?"ul":"ol";
+        if (!list || list.tagName.toLowerCase()!==type) {
+          closeList(); list=document.createElement(type); target.append(list);
+        }
+        const li=document.createElement("li");
+        li.innerHTML=inlineMarkup((bullet||numbered)[1]); list.append(li); continue;
+      }
+      if (quote) {
+        flushParagraph(); closeList();
+        const el=document.createElement("blockquote");
+        el.innerHTML=inlineMarkup(quote[1]); target.append(el); continue;
+      }
+      closeList(); paragraph.push(line.trim());
+    }
+    flushParagraph();
+    if (code) flushCode();
+  }
+
   function addMessage(role, text, sources = []) {
     const article = document.createElement("article");
-    article.className = "chat-message " + (role === "user" ? "user" : "assistant");
+    article.className = "home-chat-message " + (role === "user" ? "user" : "assistant");
     const label = document.createElement("span");
     label.className = "chat-role";
     label.textContent = role === "user" ? "VOCÊ" : "AVENTUREIRO";
-    const content = document.createElement("p");
-    content.textContent = text;
+    const content = document.createElement("div");
+    content.className = "chat-content";
+    renderMarkdown(content, text);
     article.append(label, content);
+
     if (sources.length) {
       const sourceBox = document.createElement("div");
       sourceBox.className = "chat-sources";
@@ -35,7 +113,7 @@
         link.textContent = source.title || source.url;
         sourceBox.append(link);
       });
-      article.append(sourceBox);
+      if (sourceBox.querySelector("a")) article.append(sourceBox);
     }
     messages.append(article);
     messages.scrollTop = messages.scrollHeight;
@@ -54,12 +132,10 @@
     return;
   }
 
-  // O endpoint está configurado: liberar a interface para o membro informar
-  // o código compartilhado e enviar sua pergunta.
   codeInput.disabled = false;
   messageInput.disabled = false;
   sendButton.disabled = false;
-  setStatus("Chat disponível. Informe o código de acesso da guilda para começar.", "pending");
+  setStatus("Chat disponível. Informe o código de acesso da comunidade para começar.", "pending");
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -76,22 +152,19 @@
     history.push({ role: "user", content: message });
     messageInput.value = "";
     sendButton.disabled = true;
-    setStatus("O Aventureiro está consultando a base e as fontes...", "loading");
+    setStatus("O Aventureiro está analisando a base e consultando fontes...", "loading");
 
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: {
-          "content-type": "application/json",
-          "x-nexum-access-code": code
-        },
+        headers: { "content-type": "application/json", "x-nexum-access-code": code },
         body: JSON.stringify({ message, history: history.slice(0, -1).slice(-8) })
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Não foi possível consultar o Aventureiro.");
       addMessage("assistant", data.answer, data.sources || []);
       history.push({ role: "assistant", content: data.answer });
-      setStatus("Resposta concluída. Confira as fontes quando houver links.", "success");
+      setStatus("Resposta concluída. Consulte as fontes apresentadas ao final quando disponíveis.", "success");
     } catch (error) {
       setStatus(error.message || "Falha de conexão. Tente novamente.", "error");
     } finally {
