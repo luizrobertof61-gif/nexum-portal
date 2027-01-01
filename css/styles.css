@@ -999,3 +999,132 @@ body {
 .home-chat-message .chat-content th,.home-chat-message .chat-content td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top}
 .home-chat-message .chat-content th{background:#21182d;color:#eadcf8}
 .home-chat-message .chat-content td{background:#100d17;color:#d3c9dc}
+
+
+/* === AQW + NEXUM VISUAL PREVIEW · camada temática === */
+:root {
+  --ink:#090a12; --panel:#111522; --panel-soft:#171d2b;
+  --violet:#9864e8; --violet-bright:#c8a8ff; --silver:#e0dfeb;
+  --muted:#aaa8b8; --line:rgba(202,177,255,.22);
+  --relic-gold:#d9b66f; --chaos-red:#b84b57; --ice-blue:#72b8d4; --nature-green:#75a982;
+}
+body {
+  background:
+    radial-gradient(ellipse at 12% 28%,rgba(92,64,138,.16),transparent 36%),
+    radial-gradient(ellipse at 88% 68%,rgba(45,93,113,.12),transparent 34%),
+    linear-gradient(180deg,#090a12 0%,#0d111b 48%,#0a0c14 100%);
+}
+.page-noise { opacity:.065; }
+.site-header {
+  border-bottom:1px solid rgba(217,182,111,.24);
+  background:linear-gradient(90deg,rgba(8,10,17,.94),rgba(17,20,31,.84),rgba(8,10,17,.94));
+  box-shadow:0 8px 30px rgba(0,0,0,.2);
+}
+.brand img { filter:drop-shadow(0 0 13px rgba(200,168,255,.55)) drop-shadow(0 0 22px rgba(217,182,111,.2)); }
+.brand-name small { color:var(--relic-gold); }
+.primary-nav > a:hover,.primary-nav > a:focus-visible { color:var(--relic-gold); }
+.primary-nav .nav-cta { border-color:rgba(217,182,111,.62); color:#f0d59b; background:rgba(217,182,111,.07); }
+.hero {
+  background:
+    radial-gradient(ellipse at 78% 48%,rgba(96,62,145,.42),transparent 42%),
+    radial-gradient(ellipse at 70% 82%,rgba(165,77,67,.13),transparent 34%),
+    linear-gradient(115deg,#090a12,#111525 58%,#11101c);
+  border-bottom:1px solid rgba(217,182,111,.28);
+}
+.hero::after {
+  content:""; position:absolute; inset:18px; z-index:-1; pointer-events:none;
+  border:1px solid rgba(217,182,111,.16);
+  clip-path:polygon(0 0,34% 0,35% 1px,65% 1px,66% 0,100% 0,100% 100%,0 100%);
+}
+.hero::before {
+  background:
+    linear-gradient(90deg,#090a12 0%,rgba(9,10,18,.94) 20%,rgba(9,10,18,.5) 53%,rgba(9,10,18,.08) 100%),
+    linear-gradient(0deg,#090a12 0%,transparent 26%,transparent 78%,rgba(9,10,18,.34) 100%);
+}
+.hero-art { width:min(83vw,1280px); right:-5%; opacity:1; filter:saturate(1.18) contrast(1.06); }
+.hero-art::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(90deg,rgba(9,10,18,.45),transparent 35%,rgba(9,10,18,.08)),
+    linear-gradient(0deg,rgba(9,10,18,.28),transparent 42%,rgba(9,10,18,.16));
+}
+.eyebrow { color:#d6b879; }
+.eyebrow-line { background:linear-gradient(90deg,var(--relic-gold),var(--violet)); }
+h1 em,h2 em { color:#c9a9ff; text-shadow:0 0 28px rgba(152,100,232,.22); }
+.button { border:1px solid rgba(217,182,111,.3); }
+.button-primary {
+  background:linear-gradient(115deg,#7047a9 0%,#8659c7 48%,#a77b45 100%);
+  border:1px solid rgba(235,207,148,.58);
+  box-shadow:inset 0 1px rgba(255,255,255,.16),0 9px 28px rgba(89,55,132,.3);
+}
+.button-primary:hover { filter:brightness(1.13); box-shadow:0 0 26px rgba(217,182,111,.2); }
+.button-outline { border-color:rgba(217,182,111,.52); color:#e7d2a5; background:rgba(217,182,111,.045); }
+.button-quiet:hover { color:var(--relic-gold); }
+.hero-meta { color:#b9b5c6; }
+.pulse-dot { background:#81bd91; box-shadow:0 0 12px rgba(117,169,130,.8); }
+.section-wrap { position:relative; }
+.section-index { color:#d4b575; }
+.section-index span { color:#8b6ac2; }
+.intro,.warriors,.battle,.allies,.chronicles,.arsenal {
+  background-image:radial-gradient(ellipse at 94% 4%,rgba(119,83,163,.075),transparent 34%);
+}
+.value-card,.warrior-card,.chronicle-card,.arsenal-card,.allies-card {
+  border:1px solid rgba(190,169,220,.22);
+  background:linear-gradient(145deg,rgba(25,31,46,.96),rgba(14,18,29,.98));
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 16px 42px rgba(0,0,0,.18);
+}
+.value-card { border-top:2px solid rgba(217,182,111,.55); }
+.value-number,.card-kicker { color:#d8ba7d; }
+.warrior-art { border-bottom:1px solid rgba(217,182,111,.25); }
+.warrior-art-vanguard { background:radial-gradient(ellipse at 50% 60%,rgba(103,133,170,.42),transparent 62%),linear-gradient(145deg,#172436,#101421 68%,#241c30); }
+.warrior-art-arcane { background:radial-gradient(ellipse at 50% 60%,rgba(141,89,191,.46),transparent 62%),linear-gradient(145deg,#241b38,#101421 68%,#292038); }
+.warrior-art-shadow { background:radial-gradient(ellipse at 50% 60%,rgba(159,65,82,.35),transparent 62%),linear-gradient(145deg,#291b2a,#101421 68%,#20273a); }
+.art-caption { color:#dfc68f; }
+.warrior-info > span { color:#c5a8f4; }
+.battle-panel {
+  border:1px solid rgba(217,182,111,.3);
+  background:radial-gradient(ellipse at 85% 18%,rgba(113,74,150,.2),transparent 40%),linear-gradient(125deg,#171c2b,#0f1420 62%,#211a2a);
+  box-shadow:0 24px 65px rgba(0,0,0,.22);
+}
+.battle-score { border-color:rgba(217,182,111,.26); background:linear-gradient(160deg,rgba(9,12,20,.62),rgba(23,20,34,.86)); }
+.score-heading,.score-placeholder { color:#bcb6c7; }
+.score-name { color:#e7d4a4; }
+.allies-card { border-left:3px solid var(--relic-gold); }
+.allies-symbol { color:#d8b979; }
+.chronicle-art { border-bottom:1px solid rgba(217,182,111,.28); }
+.chronicle-art-1 { background:radial-gradient(circle at 50% 40%,rgba(137,87,193,.48),transparent 56%),linear-gradient(145deg,#241b38,#111827); }
+.chronicle-art-2 { background:radial-gradient(circle at 50% 40%,rgba(73,132,159,.4),transparent 56%),linear-gradient(145deg,#142a38,#111827); }
+.chronicle-art-3 { background:radial-gradient(circle at 50% 40%,rgba(166,79,76,.38),transparent 56%),linear-gradient(145deg,#301e2a,#111827); }
+.chronicle-art small { color:#e0c88f; }
+.chronicle-body a { color:#d8b979; }
+.arsenal-card-feature { border-left:3px solid #9d78d4; }
+.arsenal-card-future { border-top:2px solid rgba(217,182,111,.4); }
+.status-pill { border-color:rgba(217,182,111,.36); color:#d8bd87; }
+.hero-chat-panel {
+  border:1px solid rgba(217,182,111,.48);
+  background:linear-gradient(150deg,rgba(22,27,41,.97),rgba(11,14,23,.98));
+  box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.06),0 0 35px rgba(126,84,174,.12);
+}
+.hero-chat-top { border-bottom:1px solid rgba(217,182,111,.24); background:linear-gradient(90deg,rgba(69,49,94,.56),rgba(22,27,41,.82)); }
+.hero-chat-orb { border:1px solid rgba(217,182,111,.7); color:#f1d79d; background:radial-gradient(circle at 35% 25%,#8962b2,#281d3d 72%); box-shadow:0 0 22px rgba(146,104,193,.3); }
+.hero-chat-top small { color:#d5b97c; }
+.hero-chat-live { color:#90c49c; }
+.hero-chat-live i { background:#81bd91; }
+.hero-chat-panel .home-chat-messages { background:linear-gradient(180deg,rgba(9,13,22,.36),rgba(13,16,27,.7)); }
+.hero-chat-message { border-color:rgba(183,157,220,.24); background:linear-gradient(145deg,#202236,#141927); }
+.hero-chat-message.user { background:linear-gradient(120deg,#302343,#1c2332); border-color:rgba(190,156,235,.42); }
+.hero-chat-panel .home-chat-form { background:rgba(8,11,18,.5); border-color:rgba(217,182,111,.2); }
+.hero-chat-panel .home-chat-form input,.hero-chat-panel .home-chat-form textarea { background:#0b101b; border-color:rgba(177,160,204,.28); }
+.hero-chat-panel .home-chat-form input:focus,.hero-chat-panel .home-chat-form textarea:focus { border-color:#d0ad70; }
+.hero-chat-panel .home-chat-actions > span { color:#aaa9b8; }
+footer { border-top:1px solid rgba(217,182,111,.28); background:linear-gradient(90deg,#090b13,#141827,#090b13); }
+footer .brand-name small { color:#d7b878; }
+@media(max-width:720px) {
+  .hero { background:radial-gradient(ellipse at 60% 15%,rgba(111,76,158,.25),transparent 42%),linear-gradient(180deg,#0b0d16,#101523 72%,#090a12); }
+  .hero-art { width:130%; right:-42%; opacity:.42; }
+  .hero::before { background:linear-gradient(90deg,rgba(9,10,18,.88),rgba(9,10,18,.52)),linear-gradient(0deg,#090a12,transparent 60%); }
+  .hero-chat-panel { margin-top:30px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .warrior-card,.chronicle-card,.arsenal-card,.value-card { transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease; }
+  .warrior-card:hover,.chronicle-card:hover,.arsenal-card:hover,.value-card:hover { transform:translateY(-4px); border-color:rgba(217,182,111,.48); box-shadow:0 20px 48px rgba(0,0,0,.3); }
+}
