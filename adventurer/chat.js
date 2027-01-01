@@ -44,7 +44,42 @@
       codeLines = [];
     };
 
-    for (const line of lines) {
+    const splitTableRow = line => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim());
+    const isTableDivider = line => /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line);
+
+    for (let index = 0; index < lines.length; index++) {
+      const line = lines[index];
+      if (line.includes("|") && index + 1 < lines.length && isTableDivider(lines[index + 1])) {
+        flushParagraph(); closeList();
+        const headers = splitTableRow(line);
+        const table = document.createElement("table");
+        const thead = document.createElement("thead");
+        const headRow = document.createElement("tr");
+        headers.forEach(value => {
+          const th = document.createElement("th");
+          th.innerHTML = inlineMarkup(value);
+          headRow.append(th);
+        });
+        thead.append(headRow);
+        table.append(thead);
+        const tbody = document.createElement("tbody");
+        index += 2;
+        while (index < lines.length && lines[index].includes("|") && lines[index].trim()) {
+          const cells = splitTableRow(lines[index]);
+          const row = document.createElement("tr");
+          headers.forEach((_, cellIndex) => {
+            const td = document.createElement("td");
+            td.innerHTML = inlineMarkup(cells[cellIndex] || "");
+            row.append(td);
+          });
+          tbody.append(row);
+          index++;
+        }
+        table.append(tbody);
+        target.append(table);
+        index--;
+        continue;
+      }
       if (line.trim().startsWith("\u0060\u0060\u0060")) {
         flushParagraph(); closeList();
         if (code) flushCode();
