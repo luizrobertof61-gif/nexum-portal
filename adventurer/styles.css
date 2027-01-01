@@ -157,3 +157,50 @@ footer { border-top:1px solid rgba(217,182,111,.3); background:linear-gradient(9
   .hero { background:radial-gradient(ellipse at 75% 30%,rgba(104,70,149,.26),transparent 46%),linear-gradient(145deg,#0a0d16,#151b2b); }
   .workspace { padding-top:48px; }
 }
+
+
+/* === AQW ART LAYER: arquivo visual do mundo de Lore === */
+.hero {
+  background:
+    linear-gradient(90deg,rgba(9,11,19,.98) 0%,rgba(9,11,19,.88) 43%,rgba(9,11,19,.25) 100%),
+    linear-gradient(0deg,#090b13 0%,transparent 32%),
+    url("https://www.aq.com/images/DragonVideoGameAttack.jpg") center right/cover no-repeat,
+    #0b101b;
+}
+.hero:before {
+  content:"";position:absolute;inset:14px;pointer-events:none;
+  border:1px solid rgba(217,182,111,.36);
+  box-shadow:inset 0 0 0 5px rgba(8,10,17,.35),0 0 35px rgba(0,0,0,.22);
+}
+.hero:after {
+  content:"AQW • THE WORLD OF LORE";position:absolute;right:clamp(28px,7vw,110px);bottom:30px;
+  color:#e2c987;font:700 9px 'DM Sans',sans-serif;letter-spacing:3px;
+  text-shadow:0 2px 8px #000;
+}
+.hero-mark { color:rgba(224,196,139,.12);text-shadow:0 0 50px rgba(0,0,0,.6); }
+.overview { background:linear-gradient(90deg,#101827,#1a2233 50%,#101827); }
+.overview strong { text-shadow:0 0 18px rgba(217,182,111,.22); }
+.module-card {
+  border-radius:2px;
+  background:
+    linear-gradient(145deg,rgba(25,34,51,.96),rgba(13,18,29,.98));
+  border-color:rgba(190,164,116,.26);
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 8px 20px rgba(0,0,0,.14);
+}
+.module-card:before {
+  content:"";position:absolute;inset:6px;pointer-events:none;
+  border:1px solid rgba(217,182,111,.08);
+}
+.module-card:hover { border-color:#d9b66f;background:linear-gradient(145deg,#25334a,#171d2d); }
+.module-icon { color:#e0c17f;text-shadow:0 0 12px rgba(217,182,111,.3); }
+.module-no { color:#d9b66f; }
+.filter.active,.filter:hover { background:linear-gradient(120deg,#60458c,#9a7540);border-color:#d9b66f;color:#fff; }
+.side-link.active,.side-link:hover { border-color:#d9b66f;background:linear-gradient(90deg,rgba(120,86,145,.24),rgba(217,182,111,.08)); }
+.knowledge-card { border-radius:2px;border-color:rgba(217,182,111,.24); }
+.assistant-panel { border-radius:3px;border-color:rgba(217,182,111,.45); }
+.assistant-intro { background:linear-gradient(90deg,#1b2435,#251b34); }
+.dialog { border-radius:2px; }
+@media(max-width:720px) {
+ .hero { background-position:58% center; }
+ .hero:after { right:28px;bottom:18px;font-size:7px;letter-spacing:2px; }
+}
