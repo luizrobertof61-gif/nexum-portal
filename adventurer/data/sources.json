@@ -7,7 +7,7 @@
       "title": "AdventureQuest Worlds — About",
       "type": "official",
       "url": "https://www.aq.com/about.asp",
-      "use": "Visão geral oficial do jogo, classes, combate, guildas, PvP, sagas e eventos.",
+      "use": "Visão geral oficial do jogo, classes, combate, guildas, PvP, sagas, eventos e cadência de lançamentos.",
       "reviewed": "2027-01-01"
     },
     {
@@ -19,11 +19,67 @@
       "reviewed": "2027-01-01"
     },
     {
+      "id": "official-design-notes",
+      "title": "AQWorlds Design Notes",
+      "type": "official",
+      "url": "https://www.aq.com/aw-designnotes.asp",
+      "use": "Anúncios oficiais, mudanças, lançamentos, eventos, itens, quests e notas de desenvolvimento. Conferir a data de cada publicação.",
+      "reviewed": "2027-01-01"
+    },
+    {
       "id": "official-class-halls",
       "title": "August 2022 — AQWorlds Design Notes",
-      "type": "official",
+      "type": "official-historical",
       "url": "https://www.aq.com/gamedesignnotes/date/2022/08/artix.com/artix.com/launcher",
       "use": "Registro histórico do sistema Class Hall e orientação por estágio de progressão; não tratar como balanceamento atual.",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "community-solaris",
+      "title": "Solaris — AQW Guide Library",
+      "type": "community-guide",
+      "url": "https://solarisaqw.lol/guides",
+      "use": "Biblioteca comunitária de progressão do nível 1 ao 100, classes, farms, bosses, itens de boost, Nulgath e enhancements. Conferir data e contexto de cada guia.",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "community-ultrahub",
+      "title": "UltraHub — Guias e Tutoriais",
+      "type": "community-guide",
+      "url": "https://ultrahub-bot.github.io/",
+      "use": "Guias de Ultra Bosses, composições, classes, consumíveis, enhancements, dungeons e hardfarms; conteúdo comunitário testado na prática.",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "community-cangaceiros-classes",
+      "title": "AQW Cangaceiros — Centro de Treinamento",
+      "type": "community-guide",
+      "url": "https://aqwcangaceiros.wordpress.com/tutorial-de-classes/",
+      "use": "Acervo brasileiro de classes, habilidades, enhancements, armas, funções em solo, PvP e farm. Parte do conteúdo é antiga; confirmar balanceamento atual.",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "community-cangaceiros-farming",
+      "title": "AQW Cangaceiros — Guia Geral de Farming",
+      "type": "community-guide-historical",
+      "url": "https://aqwcangaceiros.wordpress.com/2018/12/01/guia-geral-de-farming/",
+      "use": "Princípios de otimização de farming, escolha de classes por quantidade de alvos, boosts e eficiência. Referência histórica, não tratar como tier list atual.",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "community-cangaceiros-quests",
+      "title": "AQW Cangaceiros — Missões e Sagas",
+      "type": "community-guide",
+      "url": "https://aqwcangaceiros.wordpress.com/quests-de/",
+      "use": "Guias de quests, mapas, sagas e progressão narrativa; conferir os requisitos atuais de cada quest.",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "community-wiki",
+      "title": "AQWorlds Wiki — Base comunitária",
+      "type": "community-database",
+      "url": "https://aqwwiki.wikidot.com/",
+      "use": "Referência para páginas de itens, monstros, quests, mapas, shops, drops e requisitos. Verificar a página específica e não inventar taxas de drop.",
       "reviewed": "2027-01-01"
     },
     {
@@ -31,7 +87,7 @@
       "title": "AQWorlds Frequently Asked Questions — AQWorlds Wiki",
       "type": "community-reference",
       "url": "https://aqwwiki.wikidot.com/aqw-faq",
-      "use": "Referência comunitária para bloqueios de quests e requisitos comuns; confirmar no jogo e priorizar fonte oficial quando disponível.",
+      "use": "Referência comunitária para bloqueios de quests, disponibilidade, drops e dúvidas comuns; confirmar no jogo e priorizar fonte oficial quando disponível.",
       "reviewed": "2027-01-01"
     }
   ]
