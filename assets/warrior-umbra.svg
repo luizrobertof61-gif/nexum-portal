@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 620" fill="none">
+  <defs>
+    <linearGradient id="dark" x1="94" y1="201" x2="330" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#90718F"/><stop offset=".2" stop-color="#55354F"/><stop offset=".54" stop-color="#241927"/><stop offset=".8" stop-color="#57344E"/><stop offset="1" stop-color="#140E18"/></linearGradient>
+    <linearGradient id="metal" x1="110" y1="245" x2="296" y2="424" gradientUnits="userSpaceOnUse"><stop stop-color="#E2C3E4"/><stop offset=".5" stop-color="#9B708F"/><stop offset="1" stop-color="#4B3047"/></linearGradient>
+    <linearGradient id="blade" x1="72" y1="117" x2="88" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE7FF"/><stop offset=".35" stop-color="#DF8FFF"/><stop offset="1" stop-color="#9C45D2" stop-opacity="0"/></linearGradient>
+    <radialGradient id="eye"><stop stop-color="#FFF"/><stop offset=".3" stop-color="#FFB6F5"/><stop offset="1" stop-color="#B352E4"/></radialGradient>
+  </defs>
+  <circle cx="210" cy="293" r="150" stroke="#F2C6EF" stroke-opacity=".13"/>
+  <circle cx="210" cy="293" r="173" stroke="#DA9AE0" stroke-opacity=".1" stroke-dasharray="2 12"/>
+  <path d="m208 54 14 37 37 13-37 14-14 37-14-37-37-14 37-13 14-37Z" fill="#D8A7F2" opacity=".72"/>
+  <path d="m134 222-85-60 34 123-27 147 77-41 12-114m166-55 85-60-34 123 27 147-77-41-12-114" fill="#231723" stroke="#9B668E" stroke-width="2"/>
+  <path d="m80 192 34 38-18 85m226-123-34 38 18 85" stroke="#C788C3" stroke-opacity=".62" stroke-width="4"/>
+  <path d="M149 215 118 278l21 207-37 78 53 24 54-45 54 45 53-24-37-78 21-207-31-63-52-28-52 28-15 28Z" fill="url(#dark)" stroke="url(#metal)" stroke-width="3"/>
+  <path d="m154 234 53 23 57-23-24 123-34 49-34-49-18-123Z" fill="#281B2B" stroke="#C79DC4" stroke-width="2"/>
+  <path d="m207 286 18 48-18 62-18-62 18-48Z" fill="#A856CC" stroke="#F0CCFF" stroke-width="2"/>
+  <path d="m167 435 41-20 41 20 16 34-39 31-18 50-18-50-39-31 16-34Z" fill="#201722" stroke="#C193BB" stroke-width="2"/>
+  <path d="m208 442 16 24-16 36-16-36 16-24Z" fill="#D478E2" stroke="#F5D6FF" stroke-width="2"/>
+  <path d="m177 85-24 39 12 67 43 42 43-42 12-67-26-39-29-18-31 18Z" fill="url(#dark)" stroke="#D9B6D7" stroke-width="3"/>
+  <path d="m162 117-26 34 26 38m91-72 26 34-26 38" stroke="#C095BE" stroke-width="5"/>
+  <path d="m170 145 36 8 36-8-7 26-29 15-29-15-7-26Z" fill="#17111B" stroke="#D5ACD5" stroke-width="2"/>
+  <path d="m179 160 26 4 27-4" stroke="url(#eye)" stroke-width="4"/>
+  <path d="m147 267-45-29-29 35 25 61 49 10m123-77 45-29 29 35-25 61-49 10" fill="url(#dark)" stroke="#D2ACD0" stroke-width="3"/>
+  <path d="m101 250-19 26 18 29 23-19-1-24-21-12Zm213 0 19 26-18 29-23-19 1-24 21-12Z" fill="#754B70" stroke="#E1C5E1" stroke-width="2"/>
+  <path d="m176 548 32-25 34 25 13 23-25 15h-43l-25-15 14-23Z" fill="#17111A" stroke="#C9A4C8" stroke-width="2"/>
+  <path d="m165 562 42 8 44-8" stroke="#CF7DDB" stroke-width="3"/>
+  <path d="M72 120 58 461" stroke="#BD64E7" stroke-width="12" opacity=".27"/>
+  <path d="M72 120 58 461" stroke="url(#blade)" stroke-width="4"/>
+  <path d="M73 105 53 76l3 57 12 19 9-17-4-30Z" fill="#E6C7FF" stroke="#FFF0FF" stroke-width="2"/>
+  <path d="m58 461 13 25-18 57-4-56 9-26Z" fill="#B65EDB"/>
+  <path d="m310 288 35-49 16 40-20 49-23-10-8-30Z" fill="#734867" stroke="#D7B2D5" stroke-width="2"/>
+  <path d="m130 223-9 15m159-15 10 13m-207 82-4 10m250 1 5 11" stroke="#FFE4FF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M303 177c15 15 21 31 17 51m-204-53c-15 15-21 31-17 51" stroke="#DB9DE9" stroke-opacity=".65" stroke-width="2"/>
+</svg>

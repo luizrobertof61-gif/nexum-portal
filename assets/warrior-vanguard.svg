@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 620" fill="none">
+  <defs>
+    <linearGradient id="armor" x1="104" y1="213" x2="322" y2="545" gradientUnits="userSpaceOnUse"><stop stop-color="#85709D"/><stop offset=".18" stop-color="#493958"/><stop offset=".5" stop-color="#211B2C"/><stop offset=".76" stop-color="#544267"/><stop offset="1" stop-color="#16121D"/></linearGradient>
+    <linearGradient id="steel" x1="95" y1="300" x2="286" y2="350" gradientUnits="userSpaceOnUse"><stop stop-color="#D7C8E7"/><stop offset=".45" stop-color="#766487"/><stop offset="1" stop-color="#34253E"/></linearGradient>
+    <linearGradient id="cape" x1="207" y1="195" x2="205" y2="578" gradientUnits="userSpaceOnUse"><stop stop-color="#583565"/><stop offset=".48" stop-color="#261A32"/><stop offset="1" stop-color="#120E18"/></linearGradient>
+    <linearGradient id="energy" x1="62" y1="136" x2="90" y2="453" gradientUnits="userSpaceOnUse"><stop stop-color="#F0D9FF"/><stop offset=".3" stop-color="#B86FFF"/><stop offset="1" stop-color="#8A40D4" stop-opacity="0"/></linearGradient>
+    <radialGradient id="visor"><stop stop-color="#DAB8FF"/><stop offset=".28" stop-color="#A363E6"/><stop offset="1" stop-color="#201729"/></radialGradient>
+  </defs>
+  <circle cx="210" cy="299" r="151" stroke="#D6B4FF" stroke-opacity=".14"/>
+  <circle cx="210" cy="299" r="170" stroke="#C095F2" stroke-opacity=".12" stroke-dasharray="2 13"/>
+  <path d="M210 78v42m-11-29 11-13 11 13" stroke="#EAD7FF" stroke-opacity=".74" stroke-width="2"/>
+  <path d="M57 189 42 489l-17 63 45-19 62-271-75-73Z" fill="#211829" stroke="#9473AD" stroke-width="2"/>
+  <path d="m83 226-37 270m72-239-49 225" stroke="#A96BE7" stroke-opacity=".46" stroke-width="4"/>
+  <path d="M130 218 91 291l18 209 39 76h125l44-76 15-209-41-73-66-34-63 17-32 17Z" fill="url(#cape)" stroke="#9678B0" stroke-width="2"/>
+  <path d="m144 217-39 27 24 76-5 144 25 89m126-336 40 27-24 76 5 144-25 89" stroke="#C5A3E5" stroke-opacity=".52" stroke-width="3"/>
+  <path d="m139 264 34-52 37 25 37-25 35 52-20 161-51 63-53-63-19-161Z" fill="url(#armor)" stroke="url(#steel)" stroke-width="3"/>
+  <path d="m174 213 36 24 37-24-11 75-26 20-26-20-10-75Z" fill="#30253B" stroke="#C9ACDF" stroke-width="2"/>
+  <path d="m159 286 50 22 51-22-10 89-41 44-41-44-9-89Z" fill="#211A2A" stroke="#8F77A8" stroke-width="2"/>
+  <path d="m208 318 17 21-17 34-17-34 17-21Z" fill="#A661E3" stroke="#E4CFFF" stroke-width="2"/>
+  <path d="M189 78 170 111l7 72 31 37 32-37 8-72-20-33-19-15-20 15Z" fill="url(#armor)" stroke="#D1B7E8" stroke-width="3"/>
+  <path d="m170 118-24 37 27 42m77-79 24 37-27 42" stroke="#BDA4D3" stroke-width="5"/>
+  <path d="m182 135 26 12 28-12-4 22-24 18-23-18-3-22Z" fill="url(#visor)" stroke="#E4CEFF" stroke-width="2"/>
+  <path d="m190 159 17 7 18-7" stroke="#F2E3FF" stroke-width="2"/>
+  <path d="m158 285-44-21-26 32 19 60 48 15m111-86 45-21 25 32-18 60-49 15" fill="url(#armor)" stroke="#C4ACD7" stroke-width="3"/>
+  <path d="m114 273-17 30 17 31 23-19-3-29-20-13Zm166 13-3 29 23 19 17-31-17-30-20 13Z" fill="#77618B" stroke="#E1CCF5" stroke-width="2"/>
+  <path d="m169 435-10 92-16 49 27 17 42-19 14-99-27-40h-30Zm78 0 10 92 16 49-27 17-42-19-14-99 27-40h30Z" fill="url(#armor)" stroke="#B69BCF" stroke-width="3"/>
+  <path d="m156 534 45 13-8 34-39 5-15-13 17-39Zm108 0-45 13 8 34 39 5 15-13-17-39Z" fill="#201A29" stroke="#C8B2DC" stroke-width="2"/>
+  <path d="m124 391 82 18m10 0 82-18" stroke="#D1B6E9" stroke-opacity=".6" stroke-width="3"/>
+  <path d="m70 168-9 291" stroke="url(#energy)" stroke-width="7" filter="url(#blur)"/>
+  <path d="m70 168-9 291" stroke="url(#energy)" stroke-width="3"/>
+  <path d="M64 160 49 132l-2-43 25 34 2 28-10 9Z" fill="#D6B6FF" stroke="#F2E4FF" stroke-width="2"/>
+  <path d="m62 458 14 29-20 66-4-60 10-35Z" fill="#9D60D8" opacity=".72"/>
+  <path d="m311 287 17-40 20 33-9 65-19-20-9-38Z" fill="#32263F" stroke="#B697CF" stroke-width="2"/>
+  <path d="m304 412 10 61 24 11-17-68-17-4Z" fill="#76548F" opacity=".7"/>
+  <path d="m91 212 5-7m224 13 7 5m-246 89-4 9m243 119 7 2" stroke="#ECD9FF" stroke-width="3" stroke-linecap="round"/>
+</svg>
