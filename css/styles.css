@@ -994,3 +994,8 @@ body {
   .hero-side-label { display:none; }
   .scroll-cue { display:none; }
 }
+
+.home-chat-message .chat-content table{width:100%;border-collapse:collapse;margin:10px 0;font-size:11px}
+.home-chat-message .chat-content th,.home-chat-message .chat-content td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.home-chat-message .chat-content th{background:#21182d;color:#eadcf8}
+.home-chat-message .chat-content td{background:#100d17;color:#d3c9dc}
