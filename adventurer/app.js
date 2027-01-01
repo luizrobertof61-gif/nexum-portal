@@ -28,3 +28,43 @@ document.querySelector('#dialog-done').addEventListener('click',()=>document.que
 document.querySelector('#module-dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==search&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();search.focus();}});
 render();
+
+
+// Base factual carregada de JSON separado para facilitar auditoria e atualização.
+async function renderKnowledge(){
+  const grid=document.querySelector('#knowledge-grid');
+  const note=document.querySelector('#knowledge-note');
+  const count=document.querySelector('#knowledge-count');
+  if(!grid||!note||!count)return;
+  try{
+    const [factsResponse,sourcesResponse]=await Promise.all([
+      fetch('data/verified-facts.json',{cache:'no-store'}),
+      fetch('data/sources.json',{cache:'no-store'})
+    ]);
+    if(!factsResponse.ok||!sourcesResponse.ok)throw new Error('Não foi possível carregar os arquivos da base.');
+    const knowledge=await factsResponse.json();
+    const registry=await sourcesResponse.json();
+    const sourceMap=new Map(registry.sources.map(source=>[source.id,source]));
+    count.textContent=knowledge.facts.length+' REGISTROS';
+    grid.replaceChildren();
+    knowledge.facts.forEach(fact=>{
+      const article=document.createElement('article');
+      article.className='knowledge-card';
+      const heading=document.createElement('h3');heading.textContent=fact.title;
+      const status=document.createElement('span');status.className='knowledge-status';status.textContent=fact.status;
+      const claim=document.createElement('p');claim.textContent=fact.claim;
+      const caveat=document.createElement('p');caveat.className='knowledge-caveat';caveat.textContent='Ressalva: '+fact.caveat;
+      const links=document.createElement('div');links.className='knowledge-sources';
+      fact.sourceIds.forEach(id=>{
+        const source=sourceMap.get(id);if(!source)return;
+        const a=document.createElement('a');a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Fonte: '+source.title;links.append(a);
+      });
+      article.append(status,heading,claim,caveat,links);grid.append(article);
+    });
+    note.textContent=knowledge.disclaimer+' Última revisão do arquivo: '+knowledge.lastReviewed+'.';
+  }catch(error){
+    count.textContent='INDISPONÍVEL';
+    note.textContent='Não foi possível carregar a base. Abra o projeto por um servidor estático (por exemplo, GitHub Pages ou Live Server), não diretamente por file://.';
+  }
+}
+renderKnowledge();
