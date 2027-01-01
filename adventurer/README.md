@@ -32,3 +32,10 @@ Cada registro deve conter fonte, data de revisão, status e ressalvas. Não publ
 Perfil: **Aventureiro**  
 Lema: **ONE LEGION • ONE VOID**  
 Frase: **JUNTOS SOMOS MAIS FORTES**
+
+
+## Assistente no portal
+
+A interface de chat está em \`index.html\` e \`chat.js\`. O endpoint seguro está em \`worker/index.js\`. O portal é hospedado como site estático; por isso, a IA precisa de um backend separado.
+
+O chat permanece desativado até configurar e publicar o Cloudflare Worker. Consulte \`worker/README.md\` para pré-requisitos, secrets, origem permitida e custos. Não coloque a chave da OpenAI no repositório.
