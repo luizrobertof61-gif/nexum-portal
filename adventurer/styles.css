@@ -43,3 +43,18 @@
 .chat-form .btn:disabled{opacity:.45;cursor:not-allowed}
 .assistant-disclaimer{max-width:980px;margin:14px auto 0;color:#94889f;font-size:10px;line-height:1.7}
 @media(max-width:700px){.assistant-section{padding:48px 18px}.assistant-mark{font-size:42px}.chat-messages{height:340px;padding:14px}.chat-message{max-width:96%}.chat-form{padding:15px}.chat-form .btn{width:100%}}
+
+
+/* Renderização organizada do Markdown no chat */
+.chat-message .chat-content{color:#d3c9dc;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.chat-message .chat-content p{margin:0 0 10px;color:inherit;font-size:inherit;line-height:inherit;white-space:normal}
+.chat-message .chat-content p:last-child{margin-bottom:0}
+.chat-message .chat-content h2,.chat-message .chat-content h3,.chat-message .chat-content h4{margin:16px 0 7px;color:#eadcf8;font:600 15px 'DM Sans';letter-spacing:0}
+.chat-message .chat-content ul,.chat-message .chat-content ol{margin:7px 0 13px;padding-left:22px}
+.chat-message .chat-content li{margin:4px 0}
+.chat-message .chat-content strong{color:#f1e6ff}
+.chat-message .chat-content code{padding:2px 5px;border-radius:4px;background:#0a0810;color:#d6b9ff;font-size:.92em}
+.chat-message .chat-content pre{max-width:100%;overflow:auto;padding:12px;border:1px solid var(--line);border-radius:8px;background:#09070e;white-space:pre-wrap}
+.chat-message .chat-content blockquote{margin:10px 0;padding:8px 12px;border-left:2px solid #9c6aff;background:#120e1a;color:#bcb0c9}
+.chat-message .chat-content a{color:#d7b9ff;text-decoration:underline;text-underline-offset:3px}
+.chat-message .chat-content hr{border:0;border-top:1px solid var(--line);margin:14px 0}
