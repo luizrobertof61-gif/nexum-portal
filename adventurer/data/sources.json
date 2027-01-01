@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "lastReviewed": "2027-01-01",
+  "sources": [
+    {
+      "id": "official-about",
+      "title": "AdventureQuest Worlds — About",
+      "type": "official",
+      "url": "https://www.aq.com/about.asp",
+      "use": "Visão geral oficial do jogo, classes, combate, guildas, PvP, sagas e eventos.",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "official-boosts",
+      "title": "AQWorlds Boost Guide",
+      "type": "official",
+      "url": "https://www.aq.com/lore/Guides/AQWBoosts",
+      "use": "Categorias e funcionamento geral dos boosts de experiência, ouro, reputação, class points e dano.",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "official-class-halls",
+      "title": "August 2022 — AQWorlds Design Notes",
+      "type": "official",
+      "url": "https://www.aq.com/gamedesignnotes/date/2022/08/artix.com/artix.com/launcher",
+      "use": "Registro histórico do sistema Class Hall e orientação por estágio de progressão; não tratar como balanceamento atual.",
+      "reviewed": "2027-01-01"
+    },
+    {
+      "id": "community-faq",
+      "title": "AQWorlds Frequently Asked Questions — AQWorlds Wiki",
+      "type": "community-reference",
+      "url": "https://aqwwiki.wikidot.com/aqw-faq",
+      "use": "Referência comunitária para bloqueios de quests e requisitos comuns; confirmar no jogo e priorizar fonte oficial quando disponível.",
+      "reviewed": "2027-01-01"
+    }
+  ]
+}
