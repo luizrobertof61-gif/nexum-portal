@@ -17,6 +17,45 @@
     availability.dataset.state = state;
     availabilityText.textContent = label;
   }
+
+  const cooldownKey = "nexum-adventurer-cooldown-until";
+  let cooldownTimer = null;
+  function formatRemaining(ms) {
+    const total = Math.max(0, Math.ceil(ms / 1000));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const seconds = total % 60;
+    return [hours, minutes, seconds].map(value => String(value).padStart(2, "0")).join(":");
+  }
+  function startCooldown(retryAt) {
+    const until = Number(retryAt);
+    if (!Number.isFinite(until) || until <= Date.now()) return false;
+    try { localStorage.setItem(cooldownKey, String(until)); } catch {}
+    if (cooldownTimer) clearInterval(cooldownTimer);
+    const update = () => {
+      const remaining = until - Date.now();
+      if (remaining <= 0) {
+        clearInterval(cooldownTimer);
+        cooldownTimer = null;
+        try { localStorage.removeItem(cooldownKey); } catch {}
+        setAvailability("unknown", "Previsão encerrada — aguardando teste");
+        setStatus("O prazo estimado terminou. A disponibilidade só será confirmada após uma nova consulta.", "pending");
+        return;
+      }
+      setAvailability("down", "Indisponível");
+      setStatus("Previsão de retorno em " + formatRemaining(remaining) + " (HH:MM:SS).", "error");
+    };
+    update();
+    cooldownTimer = setInterval(update, 1000);
+    return true;
+  }
+
+  try {
+    const savedCooldown = Number(localStorage.getItem(cooldownKey));
+    if (savedCooldown > Date.now()) startCooldown(savedCooldown);
+    else localStorage.removeItem(cooldownKey);
+  } catch {}
+
   const history = [];
 
   function inlineMarkup(value) {
@@ -208,18 +247,32 @@
       });
       const data = await response.json();
       if (!response.ok) {
+        if (response.status === 429) {
+          if (!startCooldown(data.retryAt)) {
+            setAvailability("down", "Indisponível");
+            setStatus("Sem cota no momento. O provedor não informou uma previsão de renovação.", "error");
+          }
+        } else if (response.status === 401) {
+          setAvailability("unknown", "Serviço respondendo");
+        } else {
+          setAvailability("down", "Indisponível");
+        }
         const friendly = data.error || "Não foi possível consultar o Aventureiro.";
         throw new Error(friendly);
       }
       addMessage("assistant", data.answer, data.sources || []);
       history.push({ role: "assistant", content: data.answer });
+      if (cooldownTimer) clearInterval(cooldownTimer);
+      cooldownTimer = null;
+      try { localStorage.removeItem(cooldownKey); } catch {}
       setAvailability("up", "Disponível");
       setStatus("Resposta enviada.", "success");
     } catch (error) {
       // Mantém a pergunta para que o jogador possa reenviar depois de uma falha temporária.
       if (!messageInput.value) messageInput.value = message;
-      const unavailable = /cota|temporariamente|indisponível|indisponivel|falha|não foi possível/i.test(error.message || "");
-      setAvailability("down", "Indisponível");
+      if (!/cota|temporariamente sem cota/i.test(error.message || "") && !/401/.test(error.message || "")) {
+        if (availability?.dataset.state !== "unknown") setAvailability("down", "Indisponível");
+      }
       setStatus(error.message || "Falha de conexão.", "error");
     } finally {
       sendButton.disabled = false;
