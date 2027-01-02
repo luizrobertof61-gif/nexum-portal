@@ -13,22 +13,21 @@ function decodeEntities(value) {
     .replace(/&#39;|&apos;/gi, "'")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
-    .replace(/&#(\\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
 }
 
 function plainText(html) {
   return decodeEntities(
     html
-      .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-      .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
-      .replace(/<[^>]+>/g, "\\n")
-      .replace(/[\\t\\r ]+/g, " ")
-  ).replace(/\\n\\s*\\n+/g, "\\n").trim();
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, "\n")
+      .replace(/[\t\r ]+/g, " ")
+  ).replace(/\n\s*\n+/g, "\n").trim();
 }
 
 function field(text, label) {
-  const escaped = label.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");
-  const match = text.match(new RegExp("(?:^|\\n)\\s*" + escaped + "\\s*:\\s*([^\\n]+)", "i"));
+  const match = text.match(new RegExp("(?:^|\\n)\\s*" + label + "\\s*:\\s*([^\\n]+)", "i"));
   return match ? match[1].trim() : null;
 }
 
@@ -39,7 +38,7 @@ export default async function handler(req, res) {
   }
 
   const nick = String(req.query?.nick || "").trim();
-  if (!nick || nick.length > 40 || !/^[\\p{L}\\p{N} _.'-]+$/u.test(nick)) {
+  if (!nick || nick.length > 40 || !/^[\p{L}\p{N} _.'-]+$/u.test(nick)) {
     return send(res, 400, { error: "Informe um nickname válido do AQW." });
   }
 
