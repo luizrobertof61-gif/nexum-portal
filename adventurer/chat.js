@@ -270,10 +270,16 @@
     } catch (error) {
       // Mantém a pergunta para que o jogador possa reenviar depois de uma falha temporária.
       if (!messageInput.value) messageInput.value = message;
-      if (!/cota|temporariamente sem cota/i.test(error.message || "") && !/401/.test(error.message || "")) {
-        if (availability?.dataset.state !== "unknown") setAvailability("down", "Indisponível");
+      if (cooldownTimer) {
+        // A contagem regressiva já está sendo exibida por startCooldown().
+      } else {
+        if (/código de acesso inválido/i.test(error.message || "")) {
+          setAvailability("unknown", "Serviço respondendo");
+        } else {
+          setAvailability("down", "Indisponível");
+        }
+        setStatus(error.message || "Falha de conexão.", "error");
       }
-      setStatus(error.message || "Falha de conexão.", "error");
     } finally {
       sendButton.disabled = false;
       messageInput.focus();
