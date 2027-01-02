@@ -1135,7 +1135,7 @@ footer .brand-name small { color:#d7b878; }
   width:min(76vw,1120px); right:-1%; opacity:1;
   background-image:
     linear-gradient(90deg,rgba(8,8,14,.15),rgba(8,8,14,0) 38%),
-    url("https://www.aq.com/cms/images/webgraphic-13thlordofchaos-NewHP-545.jpg");
+    url("https://www.aq.com/images/DragonVideoGameAttack.jpg");
   background-repeat:no-repeat;
   background-size:cover;
   background-position:center right;
@@ -1288,3 +1288,37 @@ body{background:#080a10;color:#e2e5ec}
 .assistant-launcher[aria-expanded="true"]{border-color:#c8b5ee}
 @media(max-width:900px){.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.leader-shot{height:240px}}
 @media(max-width:700px){.hero{min-height:690px;height:auto;padding:115px 24px 85px}.hero-content{width:100%;max-width:540px}.hero-art{width:100%;opacity:.5}.hero::before{background:linear-gradient(90deg,rgba(8,10,16,.96),rgba(8,10,16,.55)),linear-gradient(0deg,#080a10,transparent 55%)}.leadership-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.leader-shot{height:190px}.leader-info{padding:13px}.leader-info h3{font-size:15px}.community-feed-grid,.community-shortcuts{grid-template-columns:1fr}.x-timeline-wrap{padding:14px}.x-timeline-heading{align-items:flex-start}.floating-assistant-panel{right:12px;bottom:82px;width:calc(100vw - 24px);max-height:calc(100vh - 112px)}.assistant-launcher{right:14px;bottom:14px}.assistant-launcher-label{display:inline}.home-chat-messages{max-height:180px}}
+
+
+/* Preview refinement: stronger AQW hero composition and readable guide content. */
+.hero-art {
+  background-image:
+    linear-gradient(90deg, rgba(8,10,16,.18) 0%, rgba(8,10,16,0) 42%, rgba(8,10,16,.06) 100%),
+    url("https://www.aq.com/images/DragonVideoGameAttack.jpg") !important;
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center 36%;
+  opacity:.94;
+  filter:saturate(1.08) contrast(1.06);
+}
+.hero::before {
+  background:
+    linear-gradient(90deg,#080a10 0%,rgba(8,10,16,.96) 24%,rgba(8,10,16,.73) 48%,rgba(8,10,16,.2) 100%),
+    linear-gradient(0deg,#080a10 0%,transparent 28%,rgba(8,10,16,.14) 100%) !important;
+}
+@media(max-width:700px) {
+  .hero-art { background-position:62% center; opacity:.56; }
+  .hero::before { background:linear-gradient(90deg,rgba(8,10,16,.96),rgba(8,10,16,.58)),linear-gradient(0deg,#080a10,transparent 58%) !important; }
+}
+.practical-guide { margin:22px 0 28px; padding:22px; border:1px solid rgba(200,181,238,.22); background:linear-gradient(145deg,rgba(30,35,51,.86),rgba(12,17,27,.96)); border-radius:10px; }
+.practical-guide>h3 { margin:7px 0 10px; font-size:22px; }
+.practical-guide>p { color:#c2c9d5; }
+.practical-guide h4 { margin:22px 0 8px; color:#d8c9ed; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+.practical-guide ul,.practical-guide ol { padding-left:21px; }
+.practical-guide li { margin:9px 0; color:#c2c9d5; line-height:1.75; }
+.practical-guide li b { color:#f0eaf8; }
+.guide-sources { display:flex; flex-wrap:wrap; gap:9px 16px; margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
+.guide-sources b { width:100%; color:#d8c9ed; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+.guide-sources a { color:#c8b5ee; font-size:11px; text-decoration:underline; text-underline-offset:3px; }
+.guide-sources a:hover { color:#fff; }
+@media(max-width:600px) { .practical-guide { padding:16px; } .practical-guide>h3 { font-size:19px; } }
