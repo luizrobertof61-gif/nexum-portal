@@ -35,7 +35,7 @@ function calculateRareScore(character) {
   if (character.className) categories.push({ id: "classes", label: "Classes", weight: 25, score: 50, basis: "Classe atualmente equipada; catálogo de classes ainda em expansão." });
   if (character.weapon) {
     const match = matches.find(item => item.category === "weapon");
-    categories.push({ id: "weapons", label: "Armas", weight: 20, score: match ? match.points : 40, basis: match ? match.name + " reconhecida no catálogo inicial." : "Arma visível; item ainda não catalogado." });
+    categories.push({ id: "weapons", label: "Armas", weight: 20, score: match ? match.points : 50, basis: match ? match.name + " reconhecida no catálogo inicial." : "Arma visível; item ainda não catalogado." });
   }
   const farmMatches = matches.filter(item => item.hardFarm);
   if (farmMatches.length) categories.push({ id: "hardFarms", label: "Hard farms", weight: 20, score: 85, basis: farmMatches.map(item => item.name).join(", ") + " reconhecido(s) no catálogo inicial." });
