@@ -289,3 +289,10 @@ footer { border-top:1px solid rgba(217,182,111,.3); background:linear-gradient(9
 .guide-tip{padding:13px 15px;border:1px solid rgba(217,182,111,.24);background:#191925;font-size:11px;line-height:1.7;color:#c8bdcf}
 .guide-footer-note{margin-top:17px;padding-top:12px;border-top:1px solid var(--line);font-size:8px;letter-spacing:1px;color:#bda47b}
 @media(max-width:720px){.module-art{height:105px}.module-card-content{padding:14px}.module-intro-note{align-items:flex-start}.module-intro-note strong{display:none}.guide-tabs{gap:3px}.guide-tab{flex:1;padding:9px 5px;font-size:9px}}
+
+
+/* Transparência sobre a cota de uso do assistente */
+.chat-usage-note{display:flex;gap:10px;align-items:flex-start;margin:12px 18px 0;padding:11px 13px;border:1px solid rgba(217,182,111,.28);background:rgba(217,182,111,.07);color:#d8d0df;font-size:11px;line-height:1.55}
+.chat-usage-note strong{flex:none;color:#e1c58b;font-size:10px;letter-spacing:.3px}
+.chat-usage-note span{color:#c5bdce}
+@media(max-width:600px){.chat-usage-note{display:block}.chat-usage-note strong{display:block;margin-bottom:4px}}
