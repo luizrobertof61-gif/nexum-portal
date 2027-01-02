@@ -1403,3 +1403,14 @@ body{background:#080a10;color:#e2e5ec}
 .chaos-archive-sources a:hover{text-decoration:underline}
 @media(max-width:900px){.chaos-lord-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.chaos-archive{padding:17px;margin-left:-2px;margin-right:-2px}.chaos-archive-heading{grid-template-columns:1fr;gap:10px}.chaos-lord-grid{grid-template-columns:1fr}.chaos-lord-card{min-height:unset}.chaos-archive-banner{min-height:210px}.chaos-archive-banner>div{padding:17px}.chaos-archive-note{flex-direction:column;gap:4px}}
+
+
+/* 13 Lords gallery — AQW character art thumbnails */
+.chaos-lord-card{display:grid;grid-template-columns:38px 82px minmax(0,1fr);align-items:start;gap:12px;min-height:164px}
+.chaos-lord-art{display:block;width:82px;height:112px;object-fit:contain;object-position:center;background:linear-gradient(145deg,rgba(67,52,91,.42),rgba(8,12,20,.72));border:1px solid rgba(200,181,238,.2);border-radius:4px;padding:3px}
+.chaos-lord-card>div{min-width:0}
+.chaos-lord-card h4{margin-top:3px}
+.chaos-lord-card p{font-size:10px;line-height:1.55}
+@media(max-width:900px){.chaos-lord-card{grid-template-columns:34px 74px minmax(0,1fr);gap:10px}.chaos-lord-art{width:74px;height:104px}}
+@media(max-width:650px){.chaos-lord-card{grid-template-columns:34px 78px minmax(0,1fr);gap:11px}.chaos-lord-art{width:78px;height:108px}}
+@media(max-width:380px){.chaos-lord-card{grid-template-columns:30px 66px minmax(0,1fr);gap:8px}.chaos-lord-art{width:66px;height:96px}.chaos-lord-number{width:30px;height:30px;flex-basis:30px}}
