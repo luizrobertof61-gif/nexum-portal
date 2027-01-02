@@ -9,6 +9,14 @@
   const messages = document.querySelector("#adventurer-messages");
   const sendButton = document.querySelector("#adventurer-send");
   const status = document.querySelector("#adventurer-chat-status");
+  const availability = document.querySelector("#adventurer-availability");
+  const availabilityText = document.querySelector("#adventurer-availability-text");
+
+  function setAvailability(state, label) {
+    if (!availability || !availabilityText) return;
+    availability.dataset.state = state;
+    availabilityText.textContent = label;
+  }
   const history = [];
 
   function inlineMarkup(value) {
@@ -160,7 +168,8 @@
   }
 
   if (!endpoint) {
-    setStatus("Chat preparado. A ativação depende da publicação segura do serviço de IA.", "pending");
+    setAvailability("down", "Indisponível");
+    setStatus("Serviço não configurado.", "error");
     sendButton.disabled = true;
     messageInput.disabled = true;
     codeInput.disabled = true;
@@ -170,7 +179,8 @@
   codeInput.disabled = false;
   messageInput.disabled = false;
   sendButton.disabled = false;
-  setStatus("Chat disponível. Informe o código de acesso da comunidade para começar.", "pending");
+  setAvailability("unknown", "Aguardando primeira consulta");
+  setStatus("Informe o código de acesso para começar.", "pending");
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -187,7 +197,8 @@
     history.push({ role: "user", content: message });
     messageInput.value = "";
     sendButton.disabled = true;
-    setStatus("O Aventureiro está analisando a base e consultando fontes...", "loading");
+    setAvailability("loading", "Verificando...");
+    setStatus("Consultando...", "loading");
 
     try {
       const response = await fetch(endpoint, {
@@ -202,11 +213,14 @@
       }
       addMessage("assistant", data.answer, data.sources || []);
       history.push({ role: "assistant", content: data.answer });
-      setStatus("Resposta concluída. Consulte as fontes apresentadas ao final quando disponíveis.", "success");
+      setAvailability("up", "Disponível");
+      setStatus("Resposta enviada.", "success");
     } catch (error) {
       // Mantém a pergunta para que o jogador possa reenviar depois de uma falha temporária.
       if (!messageInput.value) messageInput.value = message;
-      setStatus(error.message || "Falha de conexão. Tente novamente.", "error");
+      const unavailable = /cota|temporariamente|indisponível|indisponivel|falha|não foi possível/i.test(error.message || "");
+      setAvailability("down", "Indisponível");
+      setStatus(error.message || "Falha de conexão.", "error");
     } finally {
       sendButton.disabled = false;
       messageInput.focus();
