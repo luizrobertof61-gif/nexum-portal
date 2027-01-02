@@ -55,7 +55,8 @@ function parseRetryDelay(value) {
   const date = Date.parse(raw);
   return Number.isFinite(date) ? Math.max(0, date - Date.now()) : null;
 }
-\nfunction collectSources(message) {
+
+function collectSources(message) {
   const found = new Map();
   const add = (title, url) => {
     if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
