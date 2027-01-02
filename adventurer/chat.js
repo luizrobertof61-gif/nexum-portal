@@ -218,8 +218,10 @@
   codeInput.disabled = false;
   messageInput.disabled = false;
   sendButton.disabled = false;
-  setAvailability("unknown", "Aguardando primeira consulta");
-  setStatus("Informe o código de acesso para começar.", "pending");
+  if (!cooldownTimer) {
+    setAvailability("unknown", "Aguardando primeira consulta");
+    setStatus("Informe o código de acesso para começar.", "pending");
+  }
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
@@ -245,7 +247,14 @@
         headers: { "content-type": "application/json", "x-nexum-access-code": code },
         body: JSON.stringify({ message, history: history.slice(0, -1).slice(-8) })
       });
-      const data = await response.json();
+      const responseText = await response.text();
+      let data = {};
+      try {
+        data = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        const detail = responseText.replace(/<[^>]*>/g, " ").replace(/\\s+/g, " ").trim().slice(0, 180);
+        throw new Error("O servidor do Aventureiro retornou uma resposta inválida (HTTP " + response.status + "). " + (detail || "Tente novamente em instantes."));
+      }
       if (!response.ok) {
         if (response.status === 429) {
           if (!startCooldown(data.retryAt)) {
