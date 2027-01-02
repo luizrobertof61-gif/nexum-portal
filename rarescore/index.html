@@ -25,8 +25,93 @@ a{color:inherit;text-decoration:none}.wrap{width:min(900px,calc(100% - 32px));ma
 <div class="category"><span class="weight">10%</span><b>Raridades e itens especiais</b><p>Itens diferenciados que complementam o perfil da conta.</p></div>
 </div>
 <div class="field"><label for="player">NOME DO PERSONAGEM</label><input id="player" maxlength="40" autocomplete="off" placeholder="Digite seu nick no AQW"></div>
-<div class="notice"><b>Consulta real ainda não conectada.</b> Não vamos exibir nota, classificação ou resultado de exemplo como se fossem dados verdadeiros. Quando a leitura pública da Charpage e a base de classificação estiverem integradas, este campo iniciará a análise automática.</div>
-<div class="status"><b>O que falta para liberar a nota real?</b>Conectar a leitura da Charpage, identificar os itens e badges que ela realmente disponibiliza, manter uma base verificável de raridade/dificuldade e calcular a pontuação somente sobre dados confirmados. Se inventário ou badges estiverem ocultos/indisponíveis, o relatório deverá indicar avaliação parcial.</div>
+<button id="lookup" type="button" style="padding:13px 18px;border:1px solid #9d82c8;border-radius:7px;background:#8e70bd;color:#fff;font-weight:800;cursor:pointer">CONSULTAR CHARPAGE</button>
+<div id="lookupResult" class="status" aria-live="polite" hidden></div>
+<div class="notice"><b>Consulta automática em fase de validação.</b> O RareScore já pode tentar ler os dados públicos básicos da Charpage. Inventário e badges carregam separadamente e ainda precisam de integração; por isso, nenhuma nota será inventada ou exibida antes da validação completa.</div>
+<div class="status"><b>Como funciona nesta etapa?</b>Você informa apenas o nickname. A consulta busca a página pública da Artix e tenta identificar nível, classe, equipamento e guild. Inventário e conquistas serão adicionados quando a leitura dessas seções estiver validada. Não é necessário informar senha ou acessar sua conta.</div>
 </section>
 <div class="foot">NEXUM RARESCORE · EM DESENVOLVIMENTO<br>Projeto de fãs, sem afiliação oficial com a Artix Entertainment. Não representa preço ou valor financeiro de conta.</div>
+</div>
+<script>
+(function(){
+  const input = document.getElementById("player");
+  const button = document.getElementById("lookup");
+  const result = document.getElementById("lookupResult");
+  const fields = [
+    ["Nível", "level"], ["Classe", "className"], ["Arma", "weapon"],
+    ["Armadura", "armor"], ["Elmo", "helm"], ["Capa", "cape"],
+    ["Pet", "pet"], ["Misc", "misc"], ["Facção", "faction"], ["Guilda", "guild"]
+  ];
+  function showMessage(message) {
+    result.hidden = false;
+    result.replaceChildren();
+    const p = document.createElement("p");
+    p.textContent = message;
+    result.appendChild(p);
+  }
+  function addLine(parent, label, value) {
+    if (!value) return;
+    const p = document.createElement("p");
+    p.style.margin = "6px 0";
+    const strong = document.createElement("strong");
+    strong.textContent = label + ": ";
+    p.append(strong, document.createTextNode(value));
+    parent.appendChild(p);
+  }
+  async function lookup() {
+    const nick = input.value.trim();
+    if (!nick) {
+      showMessage("Digite o nickname do seu personagem para iniciar a consulta.");
+      input.focus();
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "CONSULTANDO...";
+    showMessage("Consultando a Charpage pública da Artix. Aguarde...");
+    try {
+      const response = await fetch("/api/charpage?nick=" + encodeURIComponent(nick), {
+        headers: { "Accept": "application/json" }
+      });
+      const data = await response.json();
+      if (!response.ok || !data.ok) throw new Error(data.error || "Não foi possível consultar este personagem.");
+      result.replaceChildren();
+      result.hidden = false;
+      const heading = document.createElement("b");
+      heading.textContent = "Personagem encontrado: " + (data.character.nickname || nick);
+      result.appendChild(heading);
+      fields.forEach(([label, key]) => addLine(result, label, data.character[key]));
+      const inventory = document.createElement("p");
+      inventory.style.marginTop = "14px";
+      inventory.textContent = "Inventário: " + data.inventory.message;
+      result.appendChild(inventory);
+      const achievements = document.createElement("p");
+      achievements.textContent = "Badges: " + data.achievements.message;
+      result.appendChild(achievements);
+      const warning = document.createElement("p");
+      warning.style.color = "#d7c7ef";
+      warning.style.marginTop = "14px";
+      warning.textContent = data.note;
+      result.appendChild(warning);
+      const link = document.createElement("a");
+      link.href = data.charpageUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Abrir Charpage oficial ↗";
+      link.style.display = "inline-block";
+      link.style.marginTop = "8px";
+      link.style.color = "#d7c7ef";
+      result.appendChild(link);
+    } catch (error) {
+      showMessage(error.message || "Falha na consulta. Tente novamente.");
+    } finally {
+      button.disabled = false;
+      button.textContent = "CONSULTAR CHARPAGE";
+    }
+  }
+  button.addEventListener("click", lookup);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") lookup();
+  });
+})();
+</script>
 </div></body></html>
