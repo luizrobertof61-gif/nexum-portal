@@ -1373,3 +1373,33 @@ body{background:#080a10;color:#e2e5ec}
 @media(max-width:1050px){.lore-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.lore-section{padding:70px 22px 78px}.lore-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lore-feature{min-height:330px}.lore-strip-note{display:none}.lore-bottom{align-items:flex-start;flex-direction:column}}
 @media(max-width:460px){.lore-feature-grid{grid-template-columns:1fr}.lore-feature{min-height:390px}.lore-intro-strip{padding:15px}.lore-bottom{padding:18px}}
+
+/* NEXUM — 13 Lords of Chaos archive */
+.chaos-archive{margin:34px 0 26px;padding:28px;border:1px solid rgba(198,180,226,.24);background:linear-gradient(145deg,rgba(19,27,41,.94),rgba(10,14,22,.98))}
+.chaos-archive-heading{display:grid;grid-template-columns:1fr minmax(260px,500px);gap:30px;align-items:end;margin-bottom:22px}
+.chaos-archive-heading h3{margin:5px 0 0;color:#f2edf8;font-size:clamp(29px,3.8vw,43px);letter-spacing:-.045em}
+.chaos-archive-heading h3 em{color:#c8b5ee;font-style:normal}
+.chaos-archive-heading>p{margin:0;color:#b4bdca;font-size:12px;line-height:1.8}
+.chaos-archive-banner{position:relative;min-height:190px;display:flex;align-items:end;overflow:hidden;margin-bottom:16px;border:1px solid rgba(200,181,238,.2);background:#101722}
+.chaos-archive-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 34%;opacity:.45}
+.chaos-archive-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,10,16,.95),rgba(8,10,16,.62) 58%,rgba(8,10,16,.12))}
+.chaos-archive-banner>div{position:relative;z-index:1;max-width:680px;padding:23px}
+.chaos-archive-banner span,.chaos-lord-era{color:#c8b5ee;font-size:8px;font-weight:800;letter-spacing:.16em}
+.chaos-archive-banner strong{display:block;margin:8px 0;color:#f4eff9;font-size:21px}
+.chaos-archive-banner p{margin:0;color:#c0c6d1;font-size:11px;line-height:1.7}
+.chaos-lord-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none;counter-reset:none}
+.chaos-lord-card{display:flex;gap:14px;min-height:148px;padding:17px;border:1px solid rgba(190,199,214,.17);background:linear-gradient(135deg,rgba(28,36,52,.88),rgba(13,19,29,.96))}
+.chaos-lord-number{flex:0 0 38px;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(200,181,238,.42);border-radius:50%;color:#d9c9ee;font-size:12px;font-weight:800}
+.chaos-lord-card h4{margin:6px 0;color:#f1edf7;font-size:17px;line-height:1.2}
+.chaos-lord-card p{margin:0 0 9px;color:#adb7c5;font-size:10px;line-height:1.6}
+.chaos-lord-card a{color:#cdb9ed;font-size:9px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.chaos-lord-final{border-color:rgba(210,180,119,.48);background:linear-gradient(135deg,rgba(74,58,42,.42),rgba(16,21,31,.96))}
+.chaos-lord-final .chaos-lord-number{border-color:rgba(220,190,126,.65);color:#ecd49e}
+.chaos-lord-final .chaos-lord-era{color:#e5c987}
+.chaos-archive-note{display:flex;gap:12px;margin-top:14px;padding:14px 16px;border-left:2px solid #b99bdd;background:rgba(117,91,150,.12);color:#b9c2cf;font-size:11px;line-height:1.7}
+.chaos-archive-note strong{flex:0 0 auto;color:#e6d8f7}
+.chaos-archive-sources{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px}
+.chaos-archive-sources a{color:#d3c3ed;font-size:10px;font-weight:800;letter-spacing:.06em;text-decoration:none}
+.chaos-archive-sources a:hover{text-decoration:underline}
+@media(max-width:900px){.chaos-lord-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.chaos-archive{padding:17px;margin-left:-2px;margin-right:-2px}.chaos-archive-heading{grid-template-columns:1fr;gap:10px}.chaos-lord-grid{grid-template-columns:1fr}.chaos-lord-card{min-height:unset}.chaos-archive-banner{min-height:210px}.chaos-archive-banner>div{padding:17px}.chaos-archive-note{flex-direction:column;gap:4px}}
