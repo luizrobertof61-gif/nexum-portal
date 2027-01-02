@@ -43,7 +43,19 @@ async function loadKnowledge() {
   return { facts, sources };
 }
 
-function collectSources(message) {
+
+function parseRetryDelay(value) {
+  if (!value) return null;
+  const raw = String(value).trim();
+  if (/^\d+(?:\.\d+)?$/.test(raw)) return Math.max(0, Number(raw) * 1000);
+  const match = raw.match(/^(?:(\d+)h)?\s*(?:(\d+)m)?\s*(?:(\d+(?:\.\d+)?)s)?$/i);
+  if (match && (match[1] || match[2] || match[3])) {
+    return ((Number(match[1] || 0) * 3600) + (Number(match[2] || 0) * 60) + Number(match[3] || 0)) * 1000;
+  }
+  const date = Date.parse(raw);
+  return Number.isFinite(date) ? Math.max(0, date - Date.now()) : null;
+}
+\nfunction collectSources(message) {
   const found = new Map();
   const add = (title, url) => {
     if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
@@ -112,7 +124,14 @@ export default async function handler(req, res) {
     const result = await response.json();
     if (!response.ok) {
       if (response.status === 429) {
-        return send(res, 429, { error: "O Aventureiro está temporariamente sem cota de processamento da IA. Isso não é um problema com seu código de acesso. Aguarde a renovação do limite e tente novamente; não é necessário trocar sua senha ou código." });
+        const delay = parseRetryDelay(response.headers.get("retry-after")) ??
+          parseRetryDelay(response.headers.get("x-ratelimit-reset-tokens")) ??
+          parseRetryDelay(response.headers.get("x-ratelimit-reset-requests"));
+        const retryAt = delay === null ? null : Date.now() + delay;
+        return send(res, 429, {
+          error: "O Aventureiro está temporariamente sem cota de processamento da IA. Isso não é um problema com seu código de acesso. Aguarde a renovação do limite e tente novamente; não é necessário trocar sua senha ou código.",
+          retryAt
+        });
       }
       return send(res, 502, { error: "O serviço de IA está temporariamente indisponível. Tente novamente mais tarde." });
     }
