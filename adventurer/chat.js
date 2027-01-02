@@ -196,11 +196,16 @@
         body: JSON.stringify({ message, history: history.slice(0, -1).slice(-8) })
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Não foi possível consultar o Aventureiro.");
+      if (!response.ok) {
+        const friendly = data.error || "Não foi possível consultar o Aventureiro.";
+        throw new Error(friendly);
+      }
       addMessage("assistant", data.answer, data.sources || []);
       history.push({ role: "assistant", content: data.answer });
       setStatus("Resposta concluída. Consulte as fontes apresentadas ao final quando disponíveis.", "success");
     } catch (error) {
+      // Mantém a pergunta para que o jogador possa reenviar depois de uma falha temporária.
+      if (!messageInput.value) messageInput.value = message;
       setStatus(error.message || "Falha de conexão. Tente novamente.", "error");
     } finally {
       sendButton.disabled = false;
