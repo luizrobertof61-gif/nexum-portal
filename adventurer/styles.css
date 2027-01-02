@@ -296,3 +296,7 @@ footer { border-top:1px solid rgba(217,182,111,.3); background:linear-gradient(9
 .chat-usage-note strong{flex:none;color:#e1c58b;font-size:10px;letter-spacing:.3px}
 .chat-usage-note span{color:#c5bdce}
 @media(max-width:600px){.chat-usage-note{display:block}.chat-usage-note strong{display:block;margin-bottom:4px}}
+
+
+/* Indicador compacto de disponibilidade do Aventureiro */
+.chat-availability{display:flex;align-items:center;gap:8px;padding:11px 20px;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.04em;color:#c8bfd2}.chat-availability strong{font-size:9px;letter-spacing:.12em;color:#d9bd83}.availability-dot{width:8px;height:8px;border-radius:50%;background:#a99db5;flex:none}.chat-availability[data-state="up"] .availability-dot{background:#78c99a;box-shadow:0 0 9px #78c99a88}.chat-availability[data-state="down"] .availability-dot{background:#e17b7b;box-shadow:0 0 9px #e17b7b88}.chat-availability[data-state="loading"] .availability-dot{background:#c6a26e;box-shadow:0 0 9px #c6a26e88}
