@@ -21,3 +21,21 @@ document.addEventListener('keydown', (event) => {
 });
 
 document.querySelector('#current-year').textContent = new Date().getFullYear();
+
+
+const assistantLauncher = document.querySelector('.assistant-launcher');
+const assistantPanel = document.querySelector('#nexum-assistant');
+function setAssistantOpen(open) {
+  assistantPanel.classList.toggle('is-open', open);
+  assistantLauncher.setAttribute('aria-expanded', String(open));
+  if (open) {
+    const input = document.querySelector('#adventurer-access-code:not(:disabled)');
+    if (input) input.focus({ preventScroll: true });
+  }
+}
+assistantLauncher.addEventListener('click', () => {
+  setAssistantOpen(assistantLauncher.getAttribute('aria-expanded') !== 'true');
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') setAssistantOpen(false);
+});
