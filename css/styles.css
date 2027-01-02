@@ -1344,3 +1344,32 @@ body{background:#080a10;color:#e2e5ec}
 @media(max-width:1000px){.lore-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lore-feature{min-height:360px}}
 @media(max-width:700px){.lore-section{padding:66px 22px 72px}.lore-heading{grid-template-columns:1fr;gap:16px}.lore-feature-grid{gap:10px}.lore-feature{min-height:300px;padding:17px 14px}.lore-kicker{font-size:8px}.lore-feature strong{font-size:21px}.lore-desc{font-size:10px}.lore-footnote{flex-direction:column;gap:5px}}
 @media(max-width:430px){.lore-feature-grid{grid-template-columns:1fr}.lore-feature{min-height:340px}}
+
+/* NEXUM LORE CHRONICLES — expanded official AQW lore gallery */
+.lore-section{padding-top:100px;padding-bottom:108px}
+.lore-intro-strip{display:flex;align-items:center;gap:17px;margin:30px 0 22px;padding:18px 22px;border:1px solid rgba(195,177,225,.22);background:linear-gradient(100deg,rgba(95,70,126,.2),rgba(15,21,32,.72))}
+.lore-strip-mark{display:grid;place-items:center;flex:0 0 40px;height:40px;border:1px solid rgba(203,184,233,.48);border-radius:50%;color:#d8c7f0;font-size:19px;font-weight:800}
+.lore-intro-strip p{margin:0;color:#b9c1ce;font-size:12px;line-height:1.7}
+.lore-intro-strip p strong{color:#eee8f6}
+.lore-strip-note{margin-left:auto;white-space:nowrap;color:#9f91b5;font-size:8px;font-weight:800;letter-spacing:.15em}
+.lore-filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.lore-filter-row a{padding:9px 13px;border:1px solid rgba(194,181,215,.22);color:#c9bed9;font-size:9px;font-weight:800;letter-spacing:.13em;text-decoration:none;transition:background .2s,border-color .2s}
+.lore-filter-row a:hover{background:rgba(128,99,166,.2);border-color:rgba(202,180,236,.6)}
+.lore-feature-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.lore-feature{min-height:370px;padding:21px 18px;background:#101722}
+.lore-feature img{object-position:center;filter:saturate(.92) contrast(1.08)}
+.lore-feature .lore-shade{background:linear-gradient(180deg,rgba(5,7,12,.02) 10%,rgba(5,7,12,.18) 40%,rgba(5,7,12,.96) 100%),linear-gradient(90deg,rgba(7,9,15,.18),transparent)}
+.lore-feature strong{font-size:clamp(20px,1.8vw,27px)}
+.lore-feature .lore-kicker{font-size:8px;line-height:1.5}
+.lore-desc{font-size:10px}
+.lore-bottom{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:22px;padding:23px 25px;border:1px solid rgba(195,177,225,.2);background:linear-gradient(105deg,rgba(54,43,76,.45),rgba(14,20,30,.92))}
+.lore-bottom>div{max-width:570px}
+.lore-bottom-kicker{display:block;margin-bottom:7px;color:#c8b5ee;font-size:8px;font-weight:800;letter-spacing:.16em}
+.lore-bottom strong{color:#f1edf7;font-size:18px}
+.lore-bottom p{margin:6px 0 0;color:#aeb8c6;font-size:11px;line-height:1.7}
+.lore-bottom>a{padding:13px 15px;border:1px solid rgba(201,181,238,.42);color:#e0d3f5;font-size:9px;font-weight:800;letter-spacing:.1em;text-decoration:none;text-align:center}
+.lore-bottom>a:hover{background:rgba(128,99,166,.2)}
+.lore-footnote{margin-top:17px}
+@media(max-width:1050px){.lore-feature-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.lore-section{padding:70px 22px 78px}.lore-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lore-feature{min-height:330px}.lore-strip-note{display:none}.lore-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.lore-feature-grid{grid-template-columns:1fr}.lore-feature{min-height:390px}.lore-intro-strip{padding:15px}.lore-bottom{padding:18px}}
